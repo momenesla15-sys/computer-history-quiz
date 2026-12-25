@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a5fb4">
+<title>امتحان: تصنيف أجهزة الكمبيوتر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a5fb4; --blue-dark:#154a8c; --blue-soft:#eaf1fb;
+  --ink:#16202e; --muted:#6b7684; --line:#dfe5ec; --bg:#f4f6f9;
+  --ok:#1e8e5a; --ok-soft:#e6f5ee; --bad:#c0342b; --bad-soft:#fdecea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 120px}
+.hero{
+  background:linear-gradient(135deg,var(--blue),#2f7ad1);color:#fff;
+  border-radius:16px;padding:22px 20px;box-shadow:0 8px 24px rgba(26,95,180,.22);
+}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.5}
+.hero p{margin:0;font-size:14px;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:4px 10px;border-radius:999px;font-size:12.5px}
+.namebox{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-top:14px}
+.namebox label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.namebox input{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:15px;background:#fbfcfe}
+.namebox input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sechead .bar{width:5px;height:26px;border-radius:3px;background:var(--blue)}
+.sechead h2{margin:0;font-size:17.5px;font-weight:700;color:var(--blue-dark)}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-weight:400}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:0 0 12px;transition:border-color .15s,box-shadow .15s}
+.q.answered{border-color:#bcd4ef}
+.q.correct{border-color:#9fd6b8;background:#fbfefc}
+.q.wrong{border-color:#f0b6b1;background:#fffbfa}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue-dark);font-weight:700;font-size:14px;display:flex;
+  align-items:center;justify-content:center;margin-top:2px}
+.qtext{font-size:15.5px;font-weight:600;margin:0;flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14.5px;
+  background:#fbfcfe;transition:all .12s}
+.opt:hover{border-color:#bcd4ef;background:var(--blue-soft)}
+.opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;
+  border:2px solid #c3ccd8;border-radius:50%;flex:0 0 18px;margin:0;
+  display:grid;place-content:center;background:#fff;cursor:pointer}
+.opt input:checked{border-color:var(--blue);background:var(--blue)}
+.opt input:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.is-answer{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-chosen-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .letter{font-weight:700;color:var(--blue-dark);min-width:16px}
+.reveal{margin-top:10px;font-size:13.5px;padding:8px 11px;border-radius:9px;display:none}
+.reveal.show{display:block}
+.reveal.good{background:var(--ok-soft);color:#166b45}
+.reveal.bad{background:var(--bad-soft);color:#8f2822}
+.submitbar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);padding:12px 14px;
+  box-shadow:0 -4px 18px rgba(22,32,46,.07);backdrop-filter:blur(6px)}
+.submitbar .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.progress{flex:1;font-size:13px;color:var(--muted)}
+.progress b{color:var(--blue-dark)}
+.bar-out{height:7px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar-in{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weight:700}
+.btn-main{background:var(--blue);color:#fff;padding:13px 26px;font-size:15.5px;
+  box-shadow:0 6px 16px rgba(26,95,180,.28)}
+.btn-main:hover{background:var(--blue-dark)}
+.btn-main:disabled{background:#a9b6c6;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark);padding:12px 22px;font-size:15px}
+.result{background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:22px;margin-top:18px;display:none;box-shadow:0 6px 20px rgba(22,32,46,.06)}
+.result.show{display:block}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.circle{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 104px;font-weight:700}
+.circle .in{width:84px;height:84px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.circle .in small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:-4px}
+.score h3{margin:0 0 4px;font-size:19px}
+.score p{margin:0;color:var(--muted);font-size:14px}
+.breakdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bd{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bd b{display:block;font-size:19px}
+.bd span{font-size:12.5px;color:var(--muted)}
+.bd.ok b{color:var(--ok)} .bd.bad b{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .hero h1{font-size:19px}
+  .btn-main{width:100%}
+  .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .progress{text-align:center}
+}
+.pagenav{display:flex;gap:8px;margin:0 0 14px}
+.pagenav a{flex:1;min-width:0;text-align:center;text-decoration:none;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:9px 8px;font-size:13px;
+  font-weight:600;color:var(--blue-dark);line-height:1.4}
+.pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 4px 12px rgba(26,95,180,.22)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagenav">
+    <a href="./index.html">١) التسلسل الزمني</a>
+    <a href="./classification.html" class="active">٢) تصنيف الأجهزة</a>
+  </div>
+  <div class="hero">
+    <h1>امتحان: تصنيف أجهزة الكمبيوتر</h1>
+    <p>٥٠ سؤالًا: ٣٥ صح أم خطأ + ١٥ اختيار من متعدد. اختر إجابة واحدة لكل سؤال.</p>
+    <div class="meta">
+      <span class="chip">٣٥ صح أم خطأ</span>
+      <span class="chip">١٥ اختيار من متعدد</span>
+      <span class="chip">الدرجة من ٥٠</span>
+    </div>
+  </div>
+
+  <div class="namebox">
+    <label for="who">الاسم (اختياري)</label>
+    <input id="who" type="text" placeholder="اكتب اسمك هنا" autocomplete="name">
+  </div>
+
+  <div id="form"></div>
+
+  <div class="result" id="result">
+    <div class="score">
+      <div class="circle" id="circle"><div class="in" id="circleIn">٠<small>من ٥٠</small></div></div>
+      <div>
+        <h3 id="verdict"></h3>
+        <p id="verdictSub"></p>
+      </div>
+    </div>
+    <div class="breakdown">
+      <div class="bd ok"><b id="bdTf">٠</b><span>صح أم خطأ (٣٥)</span></div>
+      <div class="bd ok"><b id="bdMcq">٠</b><span>اختيار من متعدد (١٥)</span></div>
+      <div class="bd bad"><b id="bdWrong">٠</b><span>إجابات غلط</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="retry">حل تاني من الأول</button>
+      <button class="btn-ghost" id="topBtn">فوق للأسئلة</button>
+    </div>
+  </div>
+
+  <div class="foot">امتحان: تصنيف أجهزة الكمبيوتر — 50 سؤالًا</div>
+</div>
+
+<div class="submitbar" id="submitbar">
+  <div class="inner">
+    <div class="progress">
+      <div><b id="answered">٠</b> من 50 تمت الإجابة</div>
+      <div class="bar-out"><div class="bar-in" id="bar"></div></div>
+    </div>
+    <button class="btn-main" id="submitBtn" disabled>سلّم وشوف الدرجة</button>
+  </div>
+</div>
+
+<script>
+var QS = [{"n": 1, "type": "tf", "q": "يمكن تصنيف أجهزة الكمبيوتر تبعًا للحجم والمكون البرمجي ونظام التشغيل.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 2, "type": "tf", "q": "الكمبيوتر الشخصي هو أول جهاز كمبيوتر أصبح من الممكن أن يمتلكه الفرد.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 3, "type": "tf", "q": "يعتمد الكمبيوتر الشخصي على المعالج الدقيق (Microprocessor).", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 4, "type": "tf", "q": "يستخدم الكمبيوتر الشخصي في المنازل والمكاتب والمؤسسات التعليمية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 5, "type": "tf", "q": "يتميز Desktop PC بأن صندوق الكمبيوتر يكون رأسيًا بجوار الشاشة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 6, "type": "tf", "q": "يساعد التصميم الأفقي للكمبيوتر على توفير مساحة على سطح المكتب.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 7, "type": "tf", "q": "من عيوب التصميم الأفقي صعوبة الوصول إلى المكونات الداخلية عند الصيانة أو إضافة مكونات.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 8, "type": "tf", "q": "يتميز Tower PC بأن صندوق الكمبيوتر يكون رأسيًا ويمكن وضعه على الأرض.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 9, "type": "tf", "q": "يعتبر Laptop من الأجهزة المناسبة للتنقل بسبب صغر حجمه ووزنه.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 10, "type": "tf", "q": "يعمل اللابتوب بالكهرباء فقط ولا يمكن تشغيله باستخدام البطارية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 11, "type": "tf", "q": "قد يؤدي تصغير حجم اللابتوب إلى ضعف كفاءة التبريد.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 12, "type": "tf", "q": "يتميز Notebook بأنه أصغر وأخف من اللابتوب العادي.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 13, "type": "tf", "q": "الكمبيوتر الرئيسي Mainframe يستخدم غالبًا في الاستخدام الشخصي والمنزلي.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 14, "type": "tf", "q": "يتميز Mainframe بقدرته على معالجة وتخزين كميات ضخمة من البيانات.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 15, "type": "tf", "q": "تستخدم المؤسسات الكبيرة الكمبيوتر الرئيسي لإدارة قواعد البيانات المركزية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 16, "type": "tf", "q": "يمكن توزيع قوة الكمبيوتر الرئيسي على عدة مستخدمين من خلال أجهزة طرفية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 17, "type": "tf", "q": "الكمبيوتر العملاق Supercomputer مناسب للاستخدام الشخصي داخل المنزل.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 18, "type": "tf", "q": "يتميز الكمبيوتر العملاق بقدرات هائلة في معالجة البيانات وتخزينها.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 19, "type": "tf", "q": "يمكن استخدام الكمبيوتر العملاق في برامج الفضاء والتسلح.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 20, "type": "tf", "q": "الكمبيوتر العملاق يستخدم فقط في تشغيل الألعاب والتطبيقات البسيطة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 21, "type": "tf", "q": "الأجهزة القابلة للارتداء Wearable Computers تشمل الساعات الذكية وأجهزة تتبع اللياقة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 22, "type": "tf", "q": "محطات الألعاب Game Consoles تستخدم لتشغيل ألعاب الفيديو.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 23, "type": "tf", "q": "التلفزيونات الذكية Smart TVs يمكنها تشغيل تطبيقات ومحتوى عبر الإنترنت.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 24, "type": "tf", "q": "Hardware هو الجزء البرمجي الذي لا يمكن لمسه.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 25, "type": "tf", "q": "Software هو الجزء المادي من الكمبيوتر الذي يمكن لمسه.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 26, "type": "tf", "q": "لا يمكن فصل المكونات المادية عن البرمجيات؛ لأن كلًا منهما يحتاج إلى الآخر للعمل.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 27, "type": "tf", "q": "نظام التشغيل هو البرنامج الرئيسي المسؤول عن إدارة مكونات الكمبيوتر.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 28, "type": "tf", "q": "نظام التشغيل يمثل حلقة وصل بين المستخدم والكمبيوتر.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 29, "type": "tf", "q": "البرامج التطبيقية Applications تساعد المستخدم على تنفيذ مهام محددة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 30, "type": "tf", "q": "متصفحات الإنترنت وبرامج معالجة الصور تعتبر من أمثلة البرامج التطبيقية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 31, "type": "tf", "q": "البرامج التجارية Commercial Software هي برامج يتم توزيعها مجانًا دون مقابل.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 32, "type": "tf", "q": "البرامج المجانية Freeware يتم توزيعها دون الحاجة إلى دفع رسوم.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 33, "type": "tf", "q": "البرامج مفتوحة المصدر Open Source تسمح للمستخدم بالاطلاع على كود البرنامج وتعديله.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 34, "type": "tf", "q": "نظام MS-DOS يعتمد على واجهة رسومية GUI.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 35, "type": "tf", "q": "يتميز Linux بأنه مفتوح المصدر ويسمح بالاطلاع على كود النظام وتعديله.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 36, "type": "mcq", "q": "أي من الأنواع التالية يعتمد على المعالج الدقيق ويُستخدم في المنازل والمكاتب؟", "options": ["Mainframe", "Supercomputer", "Personal Computer", "Game Console"], "answer": "ج"}, {"n": 37, "type": "mcq", "q": "الكمبيوتر الذي يكون صندوقه أفقيًا والشاشة فوقه يسمى:", "options": ["Tower PC", "Desktop PC", "Laptop", "Notebook"], "answer": "ب"}, {"n": 38, "type": "mcq", "q": "أي من التالي يُعد من عيوب التصميم الأفقي للكمبيوتر؟", "options": ["صعوبة الوصول للمكونات الداخلية", "عدم إمكانية توصيل شاشة", "عدم إمكانية تشغيل البرامج", "عدم إمكانية استخدامه في المكاتب"], "answer": "أ"}, {"n": 39, "type": "mcq", "q": "النوع الأنسب للمؤسسات التي تحتاج إلى إدارة كميات ضخمة من قواعد البيانات هو:", "options": ["Notebook", "Personal Computer", "Mainframe", "Smart TV"], "answer": "ج"}, {"n": 40, "type": "mcq", "q": "أي من الأجهزة التالية يتميز بقدرات هائلة في معالجة البيانات ويستخدم في الأبحاث والبرامج الفضائية؟", "options": ["Desktop PC", "Supercomputer", "Laptop", "Wearable Computer"], "answer": "ب"}, {"n": 41, "type": "mcq", "q": "أي مما يلي يعتبر مثالًا على Wearable Computer؟", "options": ["Smart Watch", "Mainframe", "Desktop PC", "Game Console"], "answer": "أ"}, {"n": 42, "type": "mcq", "q": "الجزء الذي يشمل المكونات المادية التي يمكن لمسها يسمى:", "options": ["Software", "Application", "Hardware", "Operating System"], "answer": "ج"}, {"n": 43, "type": "mcq", "q": "البرنامج المسؤول عن إدارة مكونات الكمبيوتر والربط بين المستخدم والجهاز هو:", "options": ["Application", "Operating System", "Commercial Software", "Open Source"], "answer": "ب"}, {"n": 44, "type": "mcq", "q": "أي من التالي يُعد مثالًا على البرامج التطبيقية؟", "options": ["متصفح الإنترنت", "المعالج الدقيق", "اللوحة الأم", "الذاكرة"], "answer": "أ"}, {"n": 45, "type": "mcq", "q": "البرامج التي يتم عرضها للبيع مقابل رسوم تسمى:", "options": ["Freeware", "Open Source", "Commercial Software", "Hardware"], "answer": "ج"}, {"n": 46, "type": "mcq", "q": "أي من التالي يُعد مثالًا على البرامج التجارية وفقًا للمادة؟", "options": ["Adobe Photoshop", "Microsoft Edge", "Paint", "Adobe Reader"], "answer": "أ"}, {"n": 47, "type": "mcq", "q": "ما الميزة الأساسية للبرامج مفتوحة المصدر؟", "options": ["لا يمكن تشغيلها إلا على أجهزة Mainframe", "تسمح بالاطلاع على كود المصدر وتعديله", "لا تحتاج إلى نظام تشغيل", "لا تسمح للمستخدم بنسخ أوامر البرنامج"], "answer": "ب"}, {"n": 48, "type": "mcq", "q": "يعتمد نظام MS-DOS في التعامل مع المستخدم على:", "options": ["GUI", "Touch Screen", "CLI", "واجهة ثلاثية الأبعاد"], "answer": "ج"}, {"n": 49, "type": "mcq", "q": "أي من أنظمة التشغيل التالية يتميز بإدارة فعالة للذاكرة والاستقرار؟", "options": ["Linux", "MS-DOS فقط", "Windows Media Player", "Adobe Photoshop"], "answer": "أ"}, {"n": 50, "type": "mcq", "q": "أي من أنظمة التشغيل التالية يتميز بواجهة رسومية بسيطة وواضحة وسهلة التعلم؟", "options": ["MS-DOS", "Microsoft Windows", "Linux فقط", "Unix فقط"], "answer": "ب"}];
+var LETTERS = ['أ','ب','ج','د'];
+var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+
+var formEl = document.getElementById('form');
+var answered = {};
+var submitted = false;
+
+function build(){
+  var html = '';
+  var inMcq = false;
+  QS.forEach(function(q, i){
+    if (i === 0){
+      html += '<div class="sechead"><span class="bar"></span><h2>أولًا: صح أم خطأ <span class="cnt">(٣٥ سؤال)</span></h2></div>';
+    }
+    if (q.type === 'mcq' && !inMcq){
+      inMcq = true;
+      html += '<div class="sechead"><span class="bar"></span><h2>ثانيًا: اختر الإجابة الصحيحة <span class="cnt">(١٥ سؤال)</span></h2></div>';
+    }
+    html += '<div class="q" id="q'+q.n+'">';
+    html += '<div class="qhead"><div class="num">'+ar(q.n)+'</div><p class="qtext">'+esc(q.q)+'</p></div>';
+    html += '<div class="opts'+(q.type==='tf'?' tf':'')+'">';
+    q.options.forEach(function(opt, j){
+      var val = q.type === 'mcq' ? LETTERS[j] : opt;
+      var label = q.type === 'mcq' ? '<span class="letter">'+LETTERS[j]+')</span>' : '';
+      html += '<label class="opt" data-q="'+q.n+'" data-v="'+val+'">'
+           + '<input type="radio" name="q'+q.n+'" value="'+val+'">'+label
+           + '<span>'+esc(opt)+'</span></label>';
+    });
+    html += '</div><div class="reveal" id="rev'+q.n+'"></div></div>';
+  });
+  formEl.innerHTML = html;
+  formEl.addEventListener('change', onChange);
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function onChange(e){
+  if (submitted || !e.target.matches('input[type=radio]')) return;
+  var name = e.target.name;
+  var n = +name.slice(1);
+  answered[n] = e.target.value;
+  var card = document.getElementById('q'+n);
+  card.classList.add('answered');
+  card.querySelectorAll('.opt').forEach(function(l){
+    l.classList.toggle('sel', l.dataset.v === e.target.value);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  var c = Object.keys(answered).length;
+  document.getElementById('answered').textContent = ar(c);
+  document.getElementById('bar').style.width = (c / QS.length * 100) + '%';
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = c === 0;
+  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم (فاضل ' + ar(QS.length - c) + ')';
+}
+
+function grade(){
+  if (Object.keys(answered).length === 0) return;
+  var unanswered = QS.length - Object.keys(answered).length;
+  if (unanswered > 0 && !confirm('فيه ' + ar(unanswered) + ' سؤال من غير إجابة وهيتحسبوا غلط. تسلّم؟')) return;
+  submitted = true;
+  var mcq = 0, tf = 0, wrong = 0;
+  QS.forEach(function(q){
+    var chosen = answered[q.n] || null;
+    var card = document.getElementById('q'+q.n);
+    var rev = document.getElementById('rev'+q.n);
+    var ok = chosen === q.answer;
+    card.classList.add(ok ? 'correct' : 'wrong');
+    card.querySelectorAll('.opt').forEach(function(l){
+      l.classList.remove('sel');
+      if (l.dataset.v === q.answer) l.classList.add('is-answer');
+      if (chosen && l.dataset.v === chosen && !ok) l.classList.add('is-chosen-wrong');
+      var inp = l.querySelector('input'); inp.disabled = true;
+    });
+    if (ok){ q.type === 'mcq' ? mcq++ : tf++; }
+    else { wrong++; }
+    var ansText = q.type === 'mcq'
+      ? 'الإجابة الصحيحة: ' + q.answer + ') ' + q.options[LETTERS.indexOf(q.answer)]
+      : 'الإجابة الصحيحة: ' + q.answer;
+    rev.className = 'reveal show ' + (ok ? 'good' : 'bad');
+    rev.textContent = ok ? '✔ صح، ' + ansText : (chosen ? '✘ غلط، ' : 'متحلّش، ') + ansText;
+  });
+  var total = mcq + tf;
+  var pct = Math.round(total / QS.length * 100);
+  var color = pct >= 85 ? '#1e8e5a' : pct >= 60 ? '#c98a12' : '#c0342b';
+  var circle = document.getElementById('circle');
+  circle.style.background = 'conic-gradient(' + color + ' ' + (pct*3.6) + 'deg, #e6ebf2 0)';
+  document.getElementById('circleIn').innerHTML = ar(total) + '<small>من ' + ar(QS.length) + '</small>';
+  document.getElementById('bdTf').textContent = ar(tf) + ' من ٣٥';
+  document.getElementById('bdMcq').textContent = ar(mcq) + ' من ١٥';
+  document.getElementById('bdWrong').textContent = ar(wrong);
+  var name = document.getElementById('who').value.trim();
+  var v = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'كويس جدًا' : pct >= 50 ? 'محتاج مراجعة' : 'راجع الملخص تاني';
+  document.getElementById('verdict').textContent = (name ? name + '، ' : '') + v + ' (' + ar(pct) + '٪)';
+  document.getElementById('verdictSub').textContent = 'الأسئلة اللي تحت حمرا دي محتاجة مراجعة، والإجابة الصح ظاهرة جنبها.';
+  var res = document.getElementById('result');
+  res.classList.add('show');
+  var hero = document.querySelector('.hero');
+  hero.parentNode.insertBefore(res, hero.nextSibling);
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('submitBtn').textContent = 'الدرجة ظاهرة فوق';
+  document.getElementById('submitBtn').disabled = true;
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retry').addEventListener('click', function(){
+  location.reload();
+});
+document.getElementById('topBtn').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+build();
+updateProgress();
+</script>
+</body>
+</html>
+
