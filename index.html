@@ -109,10 +109,20 @@ button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weigh
   .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
   .progress{text-align:center}
 }
+.pagenav{display:flex;gap:8px;margin:0 0 14px}
+.pagenav a{flex:1;min-width:0;text-align:center;text-decoration:none;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:9px 8px;font-size:13px;
+  font-weight:600;color:var(--blue-dark);line-height:1.4}
+.pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 4px 12px rgba(26,95,180,.22)}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="pagenav">
+    <a href="./index.html" class="active">١) التسلسل الزمني</a>
+    <a href="./classification.html">٢) تصنيف الأجهزة</a>
+  </div>
   <div class="hero">
     <h1>امتحان: التسلسل الزمني لتطور الكمبيوتر</h1>
     <p>٥٠ سؤالًا: ٣٠ اختيار من متعدد + ٢٠ صح أم خطأ. اختر إجابة واحدة لكل سؤال.</p>
@@ -283,3 +293,4 @@ updateProgress();
 </script>
 </body>
 </html>
+
