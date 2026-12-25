@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a5fb4">
+<title>امتحان: التسلسل الزمني لتطور الكمبيوتر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a5fb4; --blue-dark:#154a8c; --blue-soft:#eaf1fb;
+  --ink:#16202e; --muted:#6b7684; --line:#dfe5ec; --bg:#f4f6f9;
+  --ok:#1e8e5a; --ok-soft:#e6f5ee; --bad:#c0342b; --bad-soft:#fdecea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 120px}
+.hero{
+  background:linear-gradient(135deg,var(--blue),#2f7ad1);color:#fff;
+  border-radius:16px;padding:22px 20px;box-shadow:0 8px 24px rgba(26,95,180,.22);
+}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.5}
+.hero p{margin:0;font-size:14px;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:4px 10px;border-radius:999px;font-size:12.5px}
+.namebox{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-top:14px}
+.namebox label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.namebox input{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:15px;background:#fbfcfe}
+.namebox input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sechead .bar{width:5px;height:26px;border-radius:3px;background:var(--blue)}
+.sechead h2{margin:0;font-size:17.5px;font-weight:700;color:var(--blue-dark)}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-weight:400}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:0 0 12px;transition:border-color .15s,box-shadow .15s}
+.q.answered{border-color:#bcd4ef}
+.q.correct{border-color:#9fd6b8;background:#fbfefc}
+.q.wrong{border-color:#f0b6b1;background:#fffbfa}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue-dark);font-weight:700;font-size:14px;display:flex;
+  align-items:center;justify-content:center;margin-top:2px}
+.qtext{font-size:15.5px;font-weight:600;margin:0;flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14.5px;
+  background:#fbfcfe;transition:all .12s}
+.opt:hover{border-color:#bcd4ef;background:var(--blue-soft)}
+.opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;
+  border:2px solid #c3ccd8;border-radius:50%;flex:0 0 18px;margin:0;
+  display:grid;place-content:center;background:#fff;cursor:pointer}
+.opt input:checked{border-color:var(--blue);background:var(--blue)}
+.opt input:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.is-answer{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-chosen-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .letter{font-weight:700;color:var(--blue-dark);min-width:16px}
+.reveal{margin-top:10px;font-size:13.5px;padding:8px 11px;border-radius:9px;display:none}
+.reveal.show{display:block}
+.reveal.good{background:var(--ok-soft);color:#166b45}
+.reveal.bad{background:var(--bad-soft);color:#8f2822}
+.submitbar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);padding:12px 14px;
+  box-shadow:0 -4px 18px rgba(22,32,46,.07);backdrop-filter:blur(6px)}
+.submitbar .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.progress{flex:1;font-size:13px;color:var(--muted)}
+.progress b{color:var(--blue-dark)}
+.bar-out{height:7px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar-in{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weight:700}
+.btn-main{background:var(--blue);color:#fff;padding:13px 26px;font-size:15.5px;
+  box-shadow:0 6px 16px rgba(26,95,180,.28)}
+.btn-main:hover{background:var(--blue-dark)}
+.btn-main:disabled{background:#a9b6c6;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark);padding:12px 22px;font-size:15px}
+.result{background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:22px;margin-top:18px;display:none;box-shadow:0 6px 20px rgba(22,32,46,.06)}
+.result.show{display:block}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.circle{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 104px;font-weight:700}
+.circle .in{width:84px;height:84px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.circle .in small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:-4px}
+.score h3{margin:0 0 4px;font-size:19px}
+.score p{margin:0;color:var(--muted);font-size:14px}
+.breakdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bd{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bd b{display:block;font-size:19px}
+.bd span{font-size:12.5px;color:var(--muted)}
+.bd.ok b{color:var(--ok)} .bd.bad b{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .hero h1{font-size:19px}
+  .btn-main{width:100%}
+  .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .progress{text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>امتحان: التسلسل الزمني لتطور الكمبيوتر</h1>
+    <p>٥٠ سؤالًا: ٣٠ اختيار من متعدد + ٢٠ صح أم خطأ. اختر إجابة واحدة لكل سؤال.</p>
+    <div class="meta">
+      <span class="chip">٣٠ اختيار من متعدد</span>
+      <span class="chip">٢٠ صح أم خطأ</span>
+      <span class="chip">الدرجة من ٥٠</span>
+    </div>
+  </div>
+
+  <div class="namebox">
+    <label for="who">الاسم (اختياري)</label>
+    <input id="who" type="text" placeholder="اكتب اسمك هنا" autocomplete="name">
+  </div>
+
+  <div id="form"></div>
+
+  <div class="result" id="result">
+    <div class="score">
+      <div class="circle" id="circle"><div class="in" id="circleIn">٠<small>من ٥٠</small></div></div>
+      <div>
+        <h3 id="verdict"></h3>
+        <p id="verdictSub"></p>
+      </div>
+    </div>
+    <div class="breakdown">
+      <div class="bd ok"><b id="bdMcq">٠</b><span>اختيار من متعدد (٣٠)</span></div>
+      <div class="bd ok"><b id="bdTf">٠</b><span>صح أم خطأ (٢٠)</span></div>
+      <div class="bd bad"><b id="bdWrong">٠</b><span>إجابات غلط</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="retry">حل تاني من الأول</button>
+      <button class="btn-ghost" id="topBtn">فوق للأسئلة</button>
+    </div>
+  </div>
+
+  <div class="foot">امتحان: التسلسل الزمني لتطور الكمبيوتر — 50 سؤالًا</div>
+</div>
+
+<div class="submitbar" id="submitbar">
+  <div class="inner">
+    <div class="progress">
+      <div><b id="answered">٠</b> من 50 تمت الإجابة</div>
+      <div class="bar-out"><div class="bar-in" id="bar"></div></div>
+    </div>
+    <button class="btn-main" id="submitBtn" disabled>سلّم وشوف الدرجة</button>
+  </div>
+</div>
+
+<script>
+var QS = [{"n": 1, "type": "mcq", "q": "من العالم الذي أثبت إمكانية تحويل الجبر البولياني إلى دوائر كهربائية ومفاتيح؟", "options": ["كونراد تسوزه", "كلود شانون", "جون أتاناسوف", "جريس هوبر"], "answer": "ب"}, {"n": 2, "type": "mcq", "q": "تعتمد البوابات المنطقية داخل الكمبيوتر على:", "options": ["الحروف والأرقام", "الصفر والواحد", "الإشارات الصوتية", "الحركة الميكانيكية"], "answer": "ب"}, {"n": 3, "type": "mcq", "q": "أي مما يلي يُعد من البوابات المنطقية الأساسية؟", "options": ["AND وOR وNOT", "USB وHDMI", "RAM وROM", "CPU وGPU"], "answer": "أ"}, {"n": 4, "type": "mcq", "q": "ما المكون الذي استخدمه الكمبيوتر Z3 لتنفيذ العمليات المنطقية؟", "options": ["الترانزستورات", "الصمامات المفرغة", "المرحلات الكهرومغناطيسية", "الدوائر المتكاملة"], "answer": "ج"}, {"n": 5, "type": "mcq", "q": "ما أبرز ما يميز Z3؟", "options": ["استخدام واجهة رسومية", "استخدام المرحلات الكهروميكانيكية", "استخدام الماوس", "معالجة النصوص والصور"], "answer": "ب"}, {"n": 6, "type": "mcq", "q": "ما الوظيفة الأساسية التي صُمم الكمبيوتر ABC لأدائها؟", "options": ["فك الشفرات العسكرية", "حل المعادلات الخطية المعقدة", "معالجة الرواتب والفواتير", "تشغيل الشبكات"], "answer": "ب"}, {"n": 7, "type": "mcq", "q": "ما الذي يميز ABC عن Z3؟", "options": ["أنه استخدم المرحلات الميكانيكية", "أنه استخدم الصمامات المفرغة وكان إلكترونيًا رقميًا", "أنه استخدم واجهة رسومية", "أنه كان كمبيوترًا شخصيًا"], "answer": "ب"}, {"n": 8, "type": "mcq", "q": "ما العيب الأساسي في ABC؟", "options": ["لم يكن إلكترونيًا", "لم يكن رقميًا", "لم يكن قابلًا لإعادة البرمجة لمهام مختلفة", "لم يكن يستخدم الصمامات"], "answer": "ج"}, {"n": 9, "type": "mcq", "q": "ما الوظيفة الأساسية لكمبيوتر Colossus؟", "options": ["حساب الرواتب", "فك الشفرات الألمانية", "تشغيل الطابعات", "تصميم الرسومات"], "answer": "ب"}, {"n": 10, "type": "mcq", "q": "ما الذي يميز Colossus؟", "options": ["كان جهازًا عامًا لكل الاستخدامات", "كان إلكترونيًا وقابلًا للبرمجة لكنه مخصص لمهمة واحدة", "كان أول كمبيوتر شخصي", "كان يعتمد على الترانزستورات فقط"], "answer": "ب"}, {"n": 11, "type": "mcq", "q": "ما وظيفة جهاز Enigma؟", "options": ["فك الشفرات الألمانية", "تشفير الرسائل الألمانية", "معالجة البيانات التجارية", "حساب مسارات القذائف"], "answer": "ب"}, {"n": 12, "type": "mcq", "q": "ما طبيعة جهاز Enigma؟", "options": ["كمبيوتر إلكتروني رقمي", "آلة كهروميكانيكية للتشفير", "كمبيوتر شخصي", "جهاز يستخدم واجهة رسومية"], "answer": "ب"}, {"n": 13, "type": "mcq", "q": "ما الذي جعل ENIAC مميزًا عن الأجهزة السابقة؟", "options": ["أنه كان صغير الحجم", "أنه جمع بين الإلكترونيات والرقمية وقابلية البرمجة وعمومية الاستخدام", "أنه استخدم الماوس", "أنه كان أول جهاز تجاري مدني"], "answer": "ب"}, {"n": 14, "type": "mcq", "q": "ما الوظيفة الأساسية التي صُمم ENIAC من أجلها؟", "options": ["حساب مسارات قذائف المدفعية", "فك الشفرات", "إدارة قواعد البيانات", "تشغيل شبكات الكمبيوتر"], "answer": "أ"}, {"n": 15, "type": "mcq", "q": "ما المكون الإلكتروني الأساسي الذي اعتمد عليه ENIAC؟", "options": ["الترانزستورات", "المرحلات الكهرومغناطيسية", "الصمامات المفرغة", "رقائق السيليكون الحديثة"], "answer": "ج"}, {"n": 16, "type": "mcq", "q": "لماذا كان إعداد ENIAC لبرنامج جديد يتطلب جهدًا كبيرًا؟", "options": ["لأنه كان يعمل بالطاقة الشمسية", "لأنه لم يمتلك ذاكرة وكان يحتاج إلى إعادة ضبط يدوية", "لأنه لم يكن إلكترونيًا", "لأنه لم يكن قادرًا على الحساب"], "answer": "ب"}, {"n": 17, "type": "mcq", "q": "ما المقصود بمصطلح Debugging؟", "options": ["زيادة سرعة المعالج", "تصحيح الأخطاء البرمجية", "تخزين البيانات", "تشفير الملفات"], "answer": "ب"}, {"n": 18, "type": "mcq", "q": "ما الذي يميز UNIVAC I؟", "options": ["أول كمبيوتر تجاري مدني", "أول كمبيوتر استخدم الماوس", "أول كمبيوتر شخصي", "أول كمبيوتر استخدم واجهة رسومية"], "answer": "أ"}, {"n": 19, "type": "mcq", "q": "ما الوظيفة التي صُمم UNIVAC I لأدائها؟", "options": ["فك الشفرات العسكرية فقط", "معالجة البيانات والحروف والأرقام", "تصميم الألعاب", "التحكم في الروبوتات"], "answer": "ب"}, {"n": 20, "type": "mcq", "q": "ما وسيلة التخزين التي تميز بها UNIVAC I؟", "options": ["الأقراص المرنة", "الأشرطة المغناطيسية", "الأقراص الضوئية", "ذاكرة الفلاش"], "answer": "ب"}, {"n": 21, "type": "mcq", "q": "ما الميزة الأساسية للترانزستور مقارنة بالصمام المفرغ؟", "options": ["أكبر حجمًا وأكثر استهلاكًا للكهرباء", "أصغر حجمًا وأقل استهلاكًا للكهرباء وإنتاجًا للحرارة", "لا يستطيع التحكم في التيار", "يستخدم في التخزين الورقي"], "answer": "ب"}, {"n": 22, "type": "mcq", "q": "ما أهمية الدوائر المتكاملة IC؟", "options": ["زيادة حجم الكمبيوتر", "جمع مكونات الدائرة الإلكترونية داخل شريحة صغيرة", "استبدال جميع أجهزة الإدخال", "منع تخزين البيانات"], "answer": "ب"}, {"n": 23, "type": "mcq", "q": "ما التقنية التي تميز بها IBM System/360؟", "options": ["استخدام البطاقات الورقية فقط", "تقنية SLT والدوائر الهجينة الدقيقة", "استخدام الماوس كوحدة إدخال", "الاعتماد على المرحلات الميكانيكية"], "answer": "ب"}, {"n": 24, "type": "mcq", "q": "ما المقصود بالتوافقية في IBM System/360؟", "options": ["إمكانية تشغيل البرامج نفسها على موديلات مختلفة من العائلة", "إمكانية استخدامه دون كهرباء", "إمكانية تحويله إلى هاتف", "إمكانية تخزين الصور فقط"], "answer": "أ"}, {"n": 25, "type": "mcq", "q": "ما الذي ساهم IBM System/360 في ترسيخه كوحدة أساسية لتخزين البيانات؟", "options": ["البايت المكون من 8 بت", "الكيلومتر", "الميجاهرتز", "الفولت"], "answer": "أ"}, {"n": 26, "type": "mcq", "q": "ما الوظيفة الأساسية لكمبيوتر NASA المستخدم في رحلات أبولو؟", "options": ["تشغيل أنظمة الترفيه", "حساب موضع القمر بالنسبة للأرض والزمن", "فك الشفرات", "معالجة الفواتير"], "answer": "ب"}, {"n": 27, "type": "mcq", "q": "ما الذي يميز Xerox Alto؟", "options": ["استخدام واجهة المستخدم الرسومية والماوس", "استخدام الصمامات المفرغة", "عدم وجود وسائل إدخال", "أنه جهاز مخصص للحسابات العسكرية"], "answer": "أ"}, {"n": 28, "type": "mcq", "q": "ما الذي يميز MITS Altair؟", "options": ["بيع الجهاز جاهزًا مع شاشة وماوس", "بيعه في صورة أجزاء مفككة واستخدام معالج Intel 8080", "استخدام واجهة GUI", "الاعتماد على الأشرطة المغناطيسية"], "answer": "ب"}, {"n": 29, "type": "mcq", "q": "ما الذي ميز جهاز Tandy؟", "options": ["عدم وجود لوحة مفاتيح", "وجود لوحة مفاتيح وشاشة CRT", "استخدام الصمامات المفرغة", "استخدام واجهة رسومية بالماوس"], "answer": "ب"}, {"n": 30, "type": "mcq", "q": "ما الذي ميز Apple II؟", "options": ["ذاكرة كبيرة وبرامج تطبيقية ورسومات ملونة ومحرك أقراص مرنة", "عدم وجود شاشة", "استخدام المرحلات الكهرومغناطيسية", "تخصيصه لفك الشفرات فقط"], "answer": "أ"}, {"n": 31, "type": "tf", "q": "الكمبيوتر جهاز إلكتروني يستقبل البيانات ويعالجها ويخزنها ثم يخرج النتائج.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 32, "type": "tf", "q": "البوابات المنطقية تعتمد على الجبر البولياني ولغة الصفر والواحد.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 33, "type": "tf", "q": "استخدم الكمبيوتر Z3 الصمامات المفرغة بدلًا من المرحلات الكهرومغناطيسية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 34, "type": "tf", "q": "كان ABC جهازًا إلكترونيًا رقميًا متخصصًا في حل المعادلات الخطية المعقدة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 35, "type": "tf", "q": "كان من الممكن إعادة برمجة ABC بسهولة لأداء وظائف مختلفة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 36, "type": "tf", "q": "كان Colossus جهازًا عامًا يمكن استخدامه في جميع أنواع الحسابات.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 37, "type": "tf", "q": "جهاز Enigma كان مسؤولًا عن تشفير الرسائل الألمانية، وليس كمبيوترًا إلكترونيًا عامًا.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 38, "type": "tf", "q": "جمع ENIAC بين كونه إلكترونيًا ورقميًا وقابلًا للبرمجة وعام الأغراض.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 39, "type": "tf", "q": "كان ENIAC صغير الحجم وخفيف الوزن مقارنة بالأجهزة الحديثة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 40, "type": "tf", "q": "لم يمتلك ENIAC ذاكرة، ولذلك كان يحتاج إلى إعادة ضبط يدوية عند تغيير البرنامج.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 41, "type": "tf", "q": "مصطلح Debugging يعني تصحيح الأخطاء البرمجية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 42, "type": "tf", "q": "استخدم UNIVAC I الترانزستورات بدلًا من الصمامات المفرغة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 43, "type": "tf", "q": "كان UNIVAC I قادرًا على التعامل مع الحروف الأبجدية والأرقام.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 44, "type": "tf", "q": "ساعد استخدام الأشرطة المغناطيسية في UNIVAC I على تطوير طرق إدخال وتخزين البيانات.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 45, "type": "tf", "q": "الترانزستور أكبر حجمًا ويستهلك كهرباء أكثر من الصمام المفرغ.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 46, "type": "tf", "q": "ساعدت الدوائر المتكاملة IC على تقليل حجم مكونات الكمبيوتر وزيادة كفاءتها.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 47, "type": "tf", "q": "IBM System/360 صُمم لمعالجة البيانات التجارية والمعادلات العلمية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 48, "type": "tf", "q": "Xerox Alto كان من أوائل الأجهزة التي استخدمت الماوس كوسيلة إدخال قياسية وواجهة GUI.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 49, "type": "tf", "q": "كان MITS Altair يحتوي على لوحة مفاتيح وشاشة عرض مدمجتين عند بيعه.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 50, "type": "tf", "q": "ساهم تطور الكمبيوتر في انتشار الحوسبة السحابية وإنترنت الأشياء والذكاء الاصطناعي التوليدي.", "options": ["صح", "خطأ"], "answer": "صح"}];
+var LETTERS = ['أ','ب','ج','د'];
+var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+
+var formEl = document.getElementById('form');
+var answered = {};
+var submitted = false;
+
+function build(){
+  var html = '';
+  var inTf = false;
+  QS.forEach(function(q, i){
+    if (q.type === 'tf' && !inTf){
+      inTf = true;
+      html += '<div class="sechead"><span class="bar"></span><h2>ثانيًا: صح أم خطأ <span class="cnt">(٢٠ سؤال)</span></h2></div>';
+    }
+    if (i === 0){
+      html += '<div class="sechead"><span class="bar"></span><h2>أولًا: اختر الإجابة الصحيحة <span class="cnt">(٣٠ سؤال)</span></h2></div>';
+    }
+    html += '<div class="q" id="q'+q.n+'">';
+    html += '<div class="qhead"><div class="num">'+ar(q.n)+'</div><p class="qtext">'+esc(q.q)+'</p></div>';
+    html += '<div class="opts'+(q.type==='tf'?' tf':'')+'">';
+    q.options.forEach(function(opt, j){
+      var val = q.type === 'mcq' ? LETTERS[j] : opt;
+      var label = q.type === 'mcq' ? '<span class="letter">'+LETTERS[j]+')</span>' : '';
+      html += '<label class="opt" data-q="'+q.n+'" data-v="'+val+'">'
+           + '<input type="radio" name="q'+q.n+'" value="'+val+'">'+label
+           + '<span>'+esc(opt)+'</span></label>';
+    });
+    html += '</div><div class="reveal" id="rev'+q.n+'"></div></div>';
+  });
+  formEl.innerHTML = html;
+  formEl.addEventListener('change', onChange);
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function onChange(e){
+  if (submitted || !e.target.matches('input[type=radio]')) return;
+  var name = e.target.name;
+  var n = +name.slice(1);
+  answered[n] = e.target.value;
+  var card = document.getElementById('q'+n);
+  card.classList.add('answered');
+  card.querySelectorAll('.opt').forEach(function(l){
+    l.classList.toggle('sel', l.dataset.v === e.target.value);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  var c = Object.keys(answered).length;
+  document.getElementById('answered').textContent = ar(c);
+  document.getElementById('bar').style.width = (c / QS.length * 100) + '%';
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = c === 0;
+  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم — فاضل ' + ar(QS.length - c);
+}
+
+function grade(){
+  if (Object.keys(answered).length === 0) return;
+  var unanswered = QS.length - Object.keys(answered).length;
+  if (unanswered > 0 && !confirm('فيه ' + ar(unanswered) + ' سؤال من غير إجابة وهيتحسبوا غلط. تسلّم؟')) return;
+  submitted = true;
+  var mcq = 0, tf = 0, wrong = 0;
+  QS.forEach(function(q){
+    var chosen = answered[q.n] || null;
+    var card = document.getElementById('q'+q.n);
+    var rev = document.getElementById('rev'+q.n);
+    var ok = chosen === q.answer;
+    card.classList.add(ok ? 'correct' : 'wrong');
+    card.querySelectorAll('.opt').forEach(function(l){
+      l.classList.remove('sel');
+      if (l.dataset.v === q.answer) l.classList.add('is-answer');
+      if (chosen && l.dataset.v === chosen && !ok) l.classList.add('is-chosen-wrong');
+      var inp = l.querySelector('input'); inp.disabled = true;
+    });
+    if (ok){ q.type === 'mcq' ? mcq++ : tf++; }
+    else { wrong++; }
+    var ansText = q.type === 'mcq'
+      ? 'الإجابة الصحيحة: ' + q.answer + ') ' + q.options[LETTERS.indexOf(q.answer)]
+      : 'الإجابة الصحيحة: ' + q.answer;
+    rev.className = 'reveal show ' + (ok ? 'good' : 'bad');
+    rev.textContent = ok ? 'صح ✔ ' + ansText : (chosen ? 'غلط ✘ — ' : 'متحلّش — ') + ansText;
+  });
+  var total = mcq + tf;
+  var pct = Math.round(total / QS.length * 100);
+  var color = pct >= 85 ? '#1e8e5a' : pct >= 60 ? '#c98a12' : '#c0342b';
+  var circle = document.getElementById('circle');
+  circle.style.background = 'conic-gradient(' + color + ' ' + (pct*3.6) + 'deg, #e6ebf2 0)';
+  document.getElementById('circleIn').innerHTML = ar(total) + '<small>من ' + ar(QS.length) + '</small>';
+  document.getElementById('bdMcq').textContent = ar(mcq) + ' من ٣٠';
+  document.getElementById('bdTf').textContent = ar(tf) + ' من ٢٠';
+  document.getElementById('bdWrong').textContent = ar(wrong);
+  var name = document.getElementById('who').value.trim();
+  var v = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'كويس جدًا' : pct >= 50 ? 'محتاج مراجعة' : 'راجع الملخص تاني';
+  document.getElementById('verdict').textContent = (name ? name + ' — ' : '') + v + ' (' + ar(pct) + '٪)';
+  document.getElementById('verdictSub').textContent = 'الأسئلة اللي تحت حمرا دي محتاجة مراجعة، والإجابة الصح ظاهرة جنبها.';
+  var res = document.getElementById('result');
+  res.classList.add('show');
+  var hero = document.querySelector('.hero');
+  hero.parentNode.insertBefore(res, hero.nextSibling);
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('submitBtn').textContent = 'الدرجة ظاهرة فوق';
+  document.getElementById('submitBtn').disabled = true;
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retry').addEventListener('click', function(){
+  location.reload();
+});
+document.getElementById('topBtn').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+build();
+updateProgress();
+</script>
+</body>
+</html>
