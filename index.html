@@ -220,7 +220,7 @@ function updateProgress(){
   document.getElementById('bar').style.width = (c / QS.length * 100) + '%';
   var btn = document.getElementById('submitBtn');
   btn.disabled = c === 0;
-  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم — فاضل ' + ar(QS.length - c);
+  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم (فاضل ' + ar(QS.length - c) + ')';
 }
 
 function grade(){
@@ -247,7 +247,7 @@ function grade(){
       ? 'الإجابة الصحيحة: ' + q.answer + ') ' + q.options[LETTERS.indexOf(q.answer)]
       : 'الإجابة الصحيحة: ' + q.answer;
     rev.className = 'reveal show ' + (ok ? 'good' : 'bad');
-    rev.textContent = ok ? 'صح ✔ ' + ansText : (chosen ? 'غلط ✘ — ' : 'متحلّش — ') + ansText;
+    rev.textContent = ok ? '✔ صح، ' + ansText : (chosen ? '✘ غلط، ' : 'متحلّش، ') + ansText;
   });
   var total = mcq + tf;
   var pct = Math.round(total / QS.length * 100);
@@ -260,7 +260,7 @@ function grade(){
   document.getElementById('bdWrong').textContent = ar(wrong);
   var name = document.getElementById('who').value.trim();
   var v = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'كويس جدًا' : pct >= 50 ? 'محتاج مراجعة' : 'راجع الملخص تاني';
-  document.getElementById('verdict').textContent = (name ? name + ' — ' : '') + v + ' (' + ar(pct) + '٪)';
+  document.getElementById('verdict').textContent = (name ? name + '، ' : '') + v + ' (' + ar(pct) + '٪)';
   document.getElementById('verdictSub').textContent = 'الأسئلة اللي تحت حمرا دي محتاجة مراجعة، والإجابة الصح ظاهرة جنبها.';
   var res = document.getElementById('result');
   res.classList.add('show');
