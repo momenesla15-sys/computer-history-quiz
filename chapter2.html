@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a5fb4">
+<title>امتحان شامل: الفصل الثاني (اللوحة الرئيسية)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a5fb4; --blue-dark:#154a8c; --blue-soft:#eaf1fb;
+  --ink:#16202e; --muted:#6b7684; --line:#dfe5ec; --bg:#f4f6f9;
+  --ok:#1e8e5a; --ok-soft:#e6f5ee; --bad:#c0342b; --bad-soft:#fdecea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 120px}
+.hero{
+  background:linear-gradient(135deg,var(--blue),#2f7ad1);color:#fff;
+  border-radius:16px;padding:22px 20px;box-shadow:0 8px 24px rgba(26,95,180,.22);
+}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.5}
+.hero p{margin:0;font-size:14px;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:4px 10px;border-radius:999px;font-size:12.5px}
+.namebox{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-top:14px}
+.namebox label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.namebox input{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:15px;background:#fbfcfe}
+.namebox input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.tip{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:11px 14px;margin-top:12px;font-size:13.5px;color:#6b5320;line-height:1.75}
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sechead .bar{width:5px;height:26px;border-radius:3px;background:var(--blue)}
+.sechead h2{margin:0;font-size:17.5px;font-weight:700;color:var(--blue-dark)}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-weight:400}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:0 0 12px;transition:border-color .15s,box-shadow .15s}
+.q.answered{border-color:#bcd4ef}
+.q.correct{border-color:#9fd6b8;background:#fbfefc}
+.q.wrong{border-color:#f0b6b1;background:#fffbfa}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue-dark);font-weight:700;font-size:14px;display:flex;
+  align-items:center;justify-content:center;margin-top:2px}
+.qtext{font-size:15.5px;font-weight:600;margin:0;flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14.5px;
+  background:#fbfcfe;transition:all .12s}
+.opt:hover{border-color:#bcd4ef;background:var(--blue-soft)}
+.opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;
+  border:2px solid #c3ccd8;border-radius:50%;flex:0 0 18px;margin:0;
+  display:grid;place-content:center;background:#fff;cursor:pointer}
+.opt input:checked{border-color:var(--blue);background:var(--blue)}
+.opt input:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.is-answer{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-chosen-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .letter{font-weight:700;color:var(--blue-dark);min-width:16px}
+.reveal{margin-top:10px;font-size:13.5px;padding:8px 11px;border-radius:9px;display:none}
+.reveal.show{display:block}
+.reveal.good{background:var(--ok-soft);color:#166b45}
+.reveal.bad{background:var(--bad-soft);color:#8f2822}
+.submitbar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);padding:12px 14px;
+  box-shadow:0 -4px 18px rgba(22,32,46,.07);backdrop-filter:blur(6px)}
+.submitbar .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.progress{flex:1;font-size:13px;color:var(--muted)}
+.progress b{color:var(--blue-dark)}
+.bar-out{height:7px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar-in{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weight:700}
+.btn-main{background:var(--blue);color:#fff;padding:13px 26px;font-size:15.5px;
+  box-shadow:0 6px 16px rgba(26,95,180,.28)}
+.btn-main:hover{background:var(--blue-dark)}
+.btn-main:disabled{background:#a9b6c6;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark);padding:12px 22px;font-size:15px}
+.result{background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:22px;margin-top:18px;display:none;box-shadow:0 6px 20px rgba(22,32,46,.06)}
+.result.show{display:block}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.circle{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 104px;font-weight:700}
+.circle .in{width:84px;height:84px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.circle .in small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:-4px}
+.score h3{margin:0 0 4px;font-size:19px}
+.score p{margin:0;color:var(--muted);font-size:14px}
+.breakdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bd{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bd b{display:block;font-size:19px}
+.bd span{font-size:12.5px;color:var(--muted)}
+.bd.ok b{color:var(--ok)} .bd.bad b{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:520px){
+  .pagenav a{font-size:11px;padding:8px 3px}
+  .opts{grid-template-columns:1fr}
+  .hero h1{font-size:19px}
+  .btn-main{width:100%}
+  .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .progress{text-align:center}
+}
+.pagenav{display:flex;gap:8px;margin:0 0 14px}
+.pagenav a{flex:1;min-width:0;text-align:center;text-decoration:none;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:9px 5px;font-size:12.5px;
+  font-weight:600;color:var(--blue-dark);line-height:1.4}
+.pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 4px 12px rgba(26,95,180,.22)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagenav">
+    <a href="./index.html">١) التسلسل الزمني</a>
+    <a href="./classification.html">٢) تصنيف الأجهزة</a>
+    <a href="./comprehensive.html">٣) شامل الفصل الأول</a>
+    <a href="./chapter2.html" class="active">٤) شامل الفصل الثاني</a>
+  </div>
+  <div class="hero">
+    <h1>امتحان شامل: الفصل الثاني</h1>
+    <p>١٠٠ سؤال على الفصل الثاني: مكونات الكمبيوتر المادية، من اللوحة الرئيسية والذاكرة والمنافذ وBIOS لحد ما قبل المعالج. المستوى صعب، وفيه مقارنات وأسئلة بتختبر فهم التفاصيل.</p>
+    <div class="meta">
+      <span class="chip">٥٠ صح أم خطأ</span>
+      <span class="chip">٥٠ اختيار من متعدد</span>
+      <span class="chip">المستوى: صعب</span>
+      <span class="chip">الدرجة من ١٠٠</span>
+    </div>
+  </div>
+
+  <div class="namebox">
+    <label for="who">الاسم (اختياري)</label>
+    <input id="who" type="text" placeholder="اكتب اسمك هنا" autocomplete="name">
+  </div>
+
+  <div class="tip">نصيحة: حل من غير ما تبص على الإجابة، وركز في أسئلة المقارنة بين المنافذ والذاكرات (IDE وSATA، AGP وPCIe، DDR2 وDDR3)؛ دي اللي بتكشف إذا كنت فاهم الفرق ولا حافظ الاسم بس.</div>
+
+  <div id="form"></div>
+
+  <div class="result" id="result">
+    <div class="score">
+      <div class="circle" id="circle"><div class="in" id="circleIn">٠<small>من ٥٠</small></div></div>
+      <div>
+        <h3 id="verdict"></h3>
+        <p id="verdictSub"></p>
+      </div>
+    </div>
+    <div class="breakdown">
+      <div class="bd ok"><b id="bdTf">٠</b><span>صح أم خطأ (٥٠)</span></div>
+      <div class="bd ok"><b id="bdMcq">٠</b><span>اختيار من متعدد (٥٠)</span></div>
+      <div class="bd bad"><b id="bdWrong">٠</b><span>إجابات غلط</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="retry">حل تاني من الأول</button>
+      <button class="btn-ghost" id="topBtn">فوق للأسئلة</button>
+    </div>
+  </div>
+
+  <div class="foot">امتحان شامل: الفصل الثاني — ١٠٠ سؤال</div>
+</div>
+
+<div class="submitbar" id="submitbar">
+  <div class="inner">
+    <div class="progress">
+      <div><b id="answered">٠</b> من ١٠٠ تمت الإجابة</div>
+      <div class="bar-out"><div class="bar-in" id="bar"></div></div>
+    </div>
+    <button class="btn-main" id="submitBtn" disabled>سلّم وشوف الدرجة</button>
+  </div>
+</div>
+
+<script>
+var QS = [{"n": 1, "type": "tf", "q": "اللوحة الرئيسية مسؤولة عن ربط المكونات المادية للكمبيوتر وتنظيم الاتصال بينها.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 2, "type": "tf", "q": "لون لوحة الدوائر المطبوعة PCB يحدد نوع المكونات التي يمكن تركيبها عليها.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 3, "type": "tf", "q": "تتكون لوحة PCB من عدة طبقات من الموصلات النحاسية يتراوح عددها من 4 إلى 8 طبقات.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 4, "type": "tf", "q": "زيادة طبقات PCB تساعد على توفير مساحة أكبر للتوصيلات الكهربائية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 5, "type": "tf", "q": "يمكن تركيب أي معالج على أي مقبس CPU Socket بشرط توافق الحجم الخارجي.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 6, "type": "tf", "q": "يختلف مقبس المعالج باختلاف نوع المعالج الذي صُممت له اللوحة الرئيسية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 7, "type": "tf", "q": "قنوات RAM هي الأماكن المخصصة لتركيب وحدات الذاكرة على اللوحة الرئيسية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 8, "type": "tf", "q": "الأقفال البلاستيكية الموجودة بجانب قنوات RAM وظيفتها زيادة سرعة الذاكرة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 9, "type": "tf", "q": "تقنية Single Channel تعني أن الذاكرة تعمل باستخدام قناة واحدة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 10, "type": "tf", "q": "تقنية Dual Channel تسمح لقطعتين من الذاكرة بالعمل بتناغم معاً.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 11, "type": "tf", "q": "عند تركيب شريحة RAM واحدة يمكن وضعها في أي قناة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 12, "type": "tf", "q": "عند تركيب قطعتين RAM على لوحة تدعم Dual Channel يجب وضعهما في قناتين لهما نفس اللون وفقاً للكتاب.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 13, "type": "tf", "q": "اختلاف ألوان قنوات الذاكرة هو ما يحدد سعة كل قناة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 14, "type": "tf", "q": "SDRAM وRDRAM وDDR SDRAM من أنواع الذاكرة المذكورة في الكتاب.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 15, "type": "tf", "q": "DDR هي النوع المستخدم في أغلب أجهزة الكمبيوتر بسبب السعر المناسب والسرعة الجيدة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 16, "type": "tf", "q": "يمكن تركيب ذاكرة DDR5 في قناة مصممة لذاكرة DDR3 دون أي مشكلة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 17, "type": "tf", "q": "تعمل ذاكرة SDRAM بترددات 66 و100 و133 ميجاهرتز.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 18, "type": "tf", "q": "تصل ترددات ذاكرة RDRAM إلى 800 ميجاهرتز.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 19, "type": "tf", "q": "تعمل ذاكرة DDR2 بترددات من 266 إلى 400 ميجاهرتز.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 20, "type": "tf", "q": "تعمل ذاكرة DDR3 بترددات من 800 إلى 1600 ميجاهرتز.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 21, "type": "tf", "q": "تعمل ذاكرة DDR4 بترددات من 2133 إلى 3200 ميجاهرتز.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 22, "type": "tf", "q": "يبدأ تردد ذاكرة DDR5 المذكور في الكتاب من 4800 ميجاهرتز.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 23, "type": "tf", "q": "منفذ AGP من المنافذ الحديثة المستخدمة في اللوحات الرئيسية الجديدة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 24, "type": "tf", "q": "كان منفذ AGP مخصصاً لتركيب كروت الشاشة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 25, "type": "tf", "q": "يعتبر PCI Express بديلاً عن منفذ AGP.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 26, "type": "tf", "q": "تبلغ سرعة PCIe 1x المذكورة في الكتاب 32 جيجابايت في الثانية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 27, "type": "tf", "q": "تبلغ سرعة PCIe 16x المذكورة في الكتاب 32 جيجابايت في الثانية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 28, "type": "tf", "q": "منفذ PCI مخصص لتركيب كروت الصوت والشبكة وغيرها.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 29, "type": "tf", "q": "تبلغ سرعة نقل البيانات في منفذ PCI نحو 132 ميجابايت في الثانية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 30, "type": "tf", "q": "خاصية Plug & Play تعني أن الجهاز يستطيع التعرف تلقائياً على الكروت المتوافقة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 31, "type": "tf", "q": "منفذ IDE يحتوي على 40 إبرة توصيل Pins.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 32, "type": "tf", "q": "يبلغ طول منفذ IDE حوالي 5 سم.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 33, "type": "tf", "q": "ATA100 ينقل البيانات بسرعة 133 ميجابايت في الثانية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 34, "type": "tf", "q": "ATA133 أسرع من ATA100 وفقاً للسرعات المذكورة في الكتاب.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 35, "type": "tf", "q": "يوجد في اللوحة الرئيسية التقليدية منفذ IDE Primary ومنفذ Secondary IDE.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 36, "type": "tf", "q": "كابل IDE يحتوي على ثلاثة أماكن للتوصيل.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 37, "type": "tf", "q": "يمكن توصيل جهازين فقط كحد أقصى على منفذ IDE الواحد.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 38, "type": "tf", "q": "يمكن توصيل أربعة أجهزة كحد أقصى باستخدام منفذي IDE.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 39, "type": "tf", "q": "Master وSlave يتم تحديدهما باستخدام Jumper.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 40, "type": "tf", "q": "وظيفة Jumper هي تحديد إعدادات توصيل القرص الصلب.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 41, "type": "tf", "q": "SATA اختصار لتقنية نقل البيانات التسلسلية Serial ATA.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 42, "type": "tf", "q": "تستخدم تقنية ATA التقليدية النقل التسلسلي بينما SATA تستخدم النقل المتوازي.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 43, "type": "tf", "q": "كل منفذ SATA يستطيع توصيل وحدة واحدة فقط.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 44, "type": "tf", "q": "كابل SATA أصغر حجماً من كابل IDE.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 45, "type": "tf", "q": "يمكن أن يكون القرص الصلب HDD من نوع IDE أو SATA.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 46, "type": "tf", "q": "BIOS هو البرنامج المسؤول عن التعرف على مكونات الكمبيوتر عند بدء التشغيل.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 47, "type": "tf", "q": "يتم تخزين برنامج BIOS في شريحة ROM وفقاً لشرح الكتاب.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 48, "type": "tf", "q": "شرائح EEPROM وFlash Memory تسمح بتحديث BIOS برمجياً.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 49, "type": "tf", "q": "شريحة CMOS تحتاج إلى بطارية لتوفير الطاقة اللازمة لحفظ الإعدادات.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 50, "type": "tf", "q": "Dual BIOS يساعد على استعادة النسخة الأصلية عند حدوث خطأ أثناء تحديث BIOS.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 51, "type": "mcq", "q": "أي مما يلي يمثل الوظيفة الأساسية للوحة الرئيسية؟", "options": ["تخزين الملفات بشكل دائم", "ربط المكونات المادية وتنظيم الاتصال بينها", "عرض الصور على الشاشة", "طباعة المستندات"], "answer": "ب"}, {"n": 52, "type": "mcq", "q": "يرمز الاختصار PCB إلى:", "options": ["Printed Circuit Board", "Personal Computer Board", "Primary Control Bus", "Processor Circuit Base"], "answer": "أ"}, {"n": 53, "type": "mcq", "q": "السبب الأساسي لاستخدام عدة طبقات في PCB هو:", "options": ["زيادة حجم اللوحة", "تقليل استهلاك الطاقة فقط", "توفير مساحة للتوصيلات الكهربائية الكثيرة", "تغيير لون اللوحة"], "answer": "ج"}, {"n": 54, "type": "mcq", "q": "أي مما يلي لا تحدده اللوحة الرئيسية؟", "options": ["نوع المعالج المتوافق", "عدد وحدات RAM", "عدد منافذ USB", "لون ملفات المستخدم"], "answer": "د"}, {"n": 55, "type": "mcq", "q": "CPU Socket هو المكان المخصص لتركيب:", "options": ["الذاكرة العشوائية", "المعالج", "القرص الصلب", "كارت الصوت"], "answer": "ب"}, {"n": 56, "type": "mcq", "q": "ما الوظيفة الأساسية للأقفال البلاستيكية بجانب قنوات RAM؟", "options": ["تثبيت وحدة الذاكرة", "تبريد الذاكرة", "زيادة تردد الذاكرة", "توصيل الكهرباء للشاشة"], "answer": "أ"}, {"n": 57, "type": "mcq", "q": "أي تقنية تسمح لقطعتين من RAM بالعمل بتناغم؟", "options": ["Single Channel", "Dual Channel", "AGP", "SATA"], "answer": "ب"}, {"n": 58, "type": "mcq", "q": "عند تركيب قطعة RAM واحدة على لوحة تدعم Dual Channel، يمكن وضعها:", "options": ["في القناة الأولى فقط", "في القناة الثانية فقط", "في أي قناة", "لا يمكن تشغيلها"], "answer": "ج"}, {"n": 59, "type": "mcq", "q": "أي مما يلي يمثل ترتيب أنواع الذاكرة المذكورة في الكتاب؟", "options": ["SDRAM – RDRAM – DDR SDRAM", "SATA – DDR – PCI", "ROM – CMOS – BIOS", "AGP – PCI – PCIe"], "answer": "أ"}, {"n": 60, "type": "mcq", "q": "أي نوع من الذاكرة يستخدم في أغلب أجهزة الكمبيوتر وفقاً للكتاب؟", "options": ["RDRAM", "SDRAM", "DDR", "ROM"], "answer": "ج"}, {"n": 61, "type": "mcq", "q": "أي نوع من الذاكرة يعمل بتردد 66 و100 و133 ميجاهرتز؟", "options": ["DDR3", "SDRAM", "DDR4", "DDR5"], "answer": "ب"}, {"n": 62, "type": "mcq", "q": "أقصى تردد مذكور لذاكرة RDRAM هو:", "options": ["400 MHz", "533 MHz", "800 MHz", "1600 MHz"], "answer": "ج"}, {"n": 63, "type": "mcq", "q": "أي ذاكرة تعمل بترددات من 266 إلى 400 ميجاهرتز؟", "options": ["DDR", "DDR2", "DDR3", "DDR4"], "answer": "أ"}, {"n": 64, "type": "mcq", "q": "أي ذاكرة تعمل بترددات من 533 إلى 800 ميجاهرتز؟", "options": ["SDRAM", "DDR2", "DDR4", "DDR5"], "answer": "ب"}, {"n": 65, "type": "mcq", "q": "أي ذاكرة تعمل بترددات من 800 إلى 1600 ميجاهرتز؟", "options": ["DDR", "DDR2", "DDR3", "DDR5"], "answer": "ج"}, {"n": 66, "type": "mcq", "q": "التردد المنتشر لذاكرة DDR4 المذكور في الكتاب هو:", "options": ["800 MHz", "1600 MHz", "2666 MHz", "4800 MHz"], "answer": "ج"}, {"n": 67, "type": "mcq", "q": "أي مما يلي يمثل أقل تردد مذكور لذاكرة DDR5؟", "options": ["2133 MHz", "3200 MHz", "4000 MHz", "4800 MHz"], "answer": "د"}, {"n": 68, "type": "mcq", "q": "أي منفذ يعد الأقدم بين منافذ تركيب كروت الشاشة المذكورة؟", "options": ["PCIe", "AGP", "SATA", "IDE"], "answer": "ب"}, {"n": 69, "type": "mcq", "q": "المنفذ الذي حل محل AGP هو:", "options": ["PCI", "USB", "PCI Express", "IDE"], "answer": "ج"}, {"n": 70, "type": "mcq", "q": "أي منفذ تبلغ سرعة نقله 1 جيجابايت في الثانية وفقاً للكتاب؟", "options": ["PCI", "PCIe 1x", "PCIe 16x", "ATA100"], "answer": "ب"}, {"n": 71, "type": "mcq", "q": "سرعة PCIe 16x المذكورة في الكتاب هي:", "options": ["1 GB/s", "5 GB/s", "16 GB/s", "32 GB/s"], "answer": "د"}, {"n": 72, "type": "mcq", "q": "أي منفذ يستخدم لتركيب كروت الصوت والشبكة؟", "options": ["PCI", "AGP", "SATA", "CPU Socket"], "answer": "أ"}, {"n": 73, "type": "mcq", "q": "سرعة نقل البيانات في منفذ PCI هي:", "options": ["100 MB/s", "132 MB/s", "133 MB/s", "480 MB/s"], "answer": "ب"}, {"n": 74, "type": "mcq", "q": "المصطلح Plug & Play يشير إلى:", "options": ["ضرورة تعريف الكارت يدوياً", "التعرف الآلي على الكارت", "زيادة سرعة المعالج", "تحديث BIOS تلقائياً"], "answer": "ب"}, {"n": 75, "type": "mcq", "q": "عدد إبر التوصيل في منفذ IDE هو:", "options": ["20 Pins", "24 Pins", "40 Pins", "80 Pins"], "answer": "ج"}, {"n": 76, "type": "mcq", "q": "تقنية نقل البيانات المستخدمة مع IDE تعرف باسم:", "options": ["USB", "ATA", "PCIe", "CMOS"], "answer": "ب"}, {"n": 77, "type": "mcq", "q": "سرعة ATA100 هي:", "options": ["100 MB/s", "133 MB/s", "480 MB/s", "5 GB/s"], "answer": "أ"}, {"n": 78, "type": "mcq", "q": "سرعة ATA133 هي:", "options": ["66 MB/s", "100 MB/s", "133 MB/s", "160 MB/s"], "answer": "ج"}, {"n": 79, "type": "mcq", "q": "أي مما يلي يمثل أسماء منفذي IDE في اللوحة الرئيسية؟", "options": ["Master وSlave", "Primary وSecondary", "Input وOutput", "Serial وParallel"], "answer": "ب"}, {"n": 80, "type": "mcq", "q": "عدد أماكن التوصيل في كابل IDE هو:", "options": ["مكان واحد", "مكانان", "ثلاثة أماكن", "أربعة أماكن"], "answer": "ج"}, {"n": 81, "type": "mcq", "q": "أقصى عدد من الأجهزة التي يمكن توصيلها بمنفذي IDE هو:", "options": ["جهاز واحد", "جهازان", "ثلاثة أجهزة", "أربعة أجهزة"], "answer": "د"}, {"n": 82, "type": "mcq", "q": "عند توصيل قرصين صلبين باستخدام IDE، يتم تحديد أولوية التوصيل باستخدام:", "options": ["BIOS", "Jumper", "CMOS", "USB"], "answer": "ب"}, {"n": 83, "type": "mcq", "q": "يتم تحديد وضع Master وSlave من خلال:", "options": ["لون كابل IDE", "مكان وضع Jumper", "سرعة المعالج", "نوع الشاشة"], "answer": "ب"}, {"n": 84, "type": "mcq", "q": "حرف S في SATA يشير إلى:", "options": ["Storage", "Serial", "System", "Speed"], "answer": "ب"}, {"n": 85, "type": "mcq", "q": "التقنية التي تستخدم النقل المتوازي هي:", "options": ["SATA", "PATA", "USB", "PCIe"], "answer": "ب"}, {"n": 86, "type": "mcq", "q": "الفرق الأساسي بين SATA وIDE من حيث عدد الأجهزة على الكابل هو:", "options": ["SATA يوصل جهازين وIDE جهازاً واحداً", "SATA يوصل جهازاً واحداً وIDE جهازين", "كلاهما يوصل جهازاً واحداً", "كلاهما يوصل أربعة أجهزة"], "answer": "ب"}, {"n": 87, "type": "mcq", "q": "أي الكابلات أصغر حجماً؟", "options": ["IDE", "SATA", "كلاهما متساويان", "لا يمكن المقارنة"], "answer": "ب"}, {"n": 88, "type": "mcq", "q": "الاختلاف الأساسي بين قرصي HDD من نوع IDE وSATA هو:", "options": ["الشكل الخارجي", "سعة التخزين دائماً", "منفذ التوصيل", "نوع الملفات"], "answer": "ج"}, {"n": 89, "type": "mcq", "q": "ما البرنامج الذي يتعرف على مكونات الكمبيوتر عند بدء التشغيل؟", "options": ["CMOS", "BIOS", "RAM", "PCI"], "answer": "ب"}, {"n": 90, "type": "mcq", "q": "BIOS اختصار لـ:", "options": ["Basic Input Output System", "Binary Internal Operating Software", "Basic Internet Operating System", "Board Input Output Storage"], "answer": "أ"}, {"n": 91, "type": "mcq", "q": "يتم تخزين BIOS في شريحة تسمى:", "options": ["RAM", "ROM", "HDD", "PCI"], "answer": "ب"}, {"n": 92, "type": "mcq", "q": "أي نوع من الشرائح يسمح بمسح BIOS وإعادة الكتابة عليه برمجياً؟", "options": ["RAM وCMOS", "EEPROM وFlash Memory", "AGP وPCI", "IDE وSATA"], "answer": "ب"}, {"n": 93, "type": "mcq", "q": "ما وظيفة CMOS؟", "options": ["تخزين الملفات الشخصية", "حفظ إعدادات BIOS", "تشغيل الشاشة", "زيادة سرعة RAM"], "answer": "ب"}, {"n": 94, "type": "mcq", "q": "لماذا تحتاج شريحة CMOS إلى بطارية؟", "options": ["لتبريدها", "لتوفير الطاقة اللازمة للاحتفاظ بالمعلومات", "لتحديث BIOS", "لتشغيل المعالج"], "answer": "ب"}, {"n": 95, "type": "mcq", "q": "ما الفائدة الأساسية من Dual BIOS؟", "options": ["مضاعفة سرعة المعالج", "زيادة سعة RAM", "استعادة النسخة الأصلية من BIOS عند حدوث خطأ", "تشغيل قرصين صلبين"], "answer": "ج"}, {"n": 96, "type": "mcq", "q": "USB هو اختصار لـ:", "options": ["Universal Serial Bus", "United System Board", "Universal Storage Base", "User Serial Board"], "answer": "أ"}, {"n": 97, "type": "mcq", "q": "منافذ USB تعتمد على نقل البيانات بطريقة:", "options": ["متوازية", "تسلسلية", "عشوائية", "ميكانيكية"], "answer": "ب"}, {"n": 98, "type": "mcq", "q": "أي إصدار من USB تصل سرعته إلى 480 ميجابت في الثانية؟", "options": ["USB 1.0", "USB 1.x", "USB 2.0", "USB 3.1"], "answer": "ج"}, {"n": 99, "type": "mcq", "q": "أي إصدار من USB تصل سرعته إلى 5 جيجابت في الثانية؟", "options": ["USB 1.0", "USB 2.0", "USB 3.0", "USB 3.1"], "answer": "ج"}, {"n": 100, "type": "mcq", "q": "أي إصدار من USB تصل سرعته إلى 10 جيجابت في الثانية؟", "options": ["USB 1.x", "USB 2.0", "USB 3.0", "USB 3.1"], "answer": "د"}];
+var LETTERS = ['أ','ب','ج','د'];
+var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+
+var formEl = document.getElementById('form');
+var answered = {};
+var submitted = false;
+
+function build(){
+  var html = '';
+  var inMcq = false;
+  QS.forEach(function(q, i){
+    if (i === 0){
+      html += '<div class="sechead"><span class="bar"></span><h2>أولًا: صح أم خطأ <span class="cnt">(٥٠ سؤال)</span></h2></div>';
+    }
+    if (q.type === 'mcq' && !inMcq){
+      inMcq = true;
+      html += '<div class="sechead"><span class="bar"></span><h2>ثانيًا: اختر الإجابة الصحيحة <span class="cnt">(٥٠ سؤال)</span></h2></div>';
+    }
+    html += '<div class="q" id="q'+q.n+'">';
+    html += '<div class="qhead"><div class="num">'+ar(q.n)+'</div><p class="qtext">'+esc(q.q)+'</p></div>';
+    html += '<div class="opts'+(q.type==='tf'?' tf':'')+'">';
+    q.options.forEach(function(opt, j){
+      var val = q.type === 'mcq' ? LETTERS[j] : opt;
+      var label = q.type === 'mcq' ? '<span class="letter">'+LETTERS[j]+')</span>' : '';
+      html += '<label class="opt" data-q="'+q.n+'" data-v="'+val+'">'
+           + '<input type="radio" name="q'+q.n+'" value="'+val+'">'+label
+           + '<span>'+esc(opt)+'</span></label>';
+    });
+    html += '</div><div class="reveal" id="rev'+q.n+'"></div></div>';
+  });
+  formEl.innerHTML = html;
+  formEl.addEventListener('change', onChange);
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function onChange(e){
+  if (submitted || !e.target.matches('input[type=radio]')) return;
+  var name = e.target.name;
+  var n = +name.slice(1);
+  answered[n] = e.target.value;
+  var card = document.getElementById('q'+n);
+  card.classList.add('answered');
+  card.querySelectorAll('.opt').forEach(function(l){
+    l.classList.toggle('sel', l.dataset.v === e.target.value);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  var c = Object.keys(answered).length;
+  document.getElementById('answered').textContent = ar(c);
+  document.getElementById('bar').style.width = (c / QS.length * 100) + '%';
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = c === 0;
+  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم (فاضل ' + ar(QS.length - c) + ')';
+}
+
+function grade(){
+  if (Object.keys(answered).length === 0) return;
+  var unanswered = QS.length - Object.keys(answered).length;
+  if (unanswered > 0 && !confirm('فيه ' + ar(unanswered) + ' سؤال من غير إجابة وهيتحسبوا غلط. تسلّم؟')) return;
+  submitted = true;
+  var mcq = 0, tf = 0, wrong = 0;
+  QS.forEach(function(q){
+    var chosen = answered[q.n] || null;
+    var card = document.getElementById('q'+q.n);
+    var rev = document.getElementById('rev'+q.n);
+    var ok = chosen === q.answer;
+    card.classList.add(ok ? 'correct' : 'wrong');
+    card.querySelectorAll('.opt').forEach(function(l){
+      l.classList.remove('sel');
+      if (l.dataset.v === q.answer) l.classList.add('is-answer');
+      if (chosen && l.dataset.v === chosen && !ok) l.classList.add('is-chosen-wrong');
+      var inp = l.querySelector('input'); inp.disabled = true;
+    });
+    if (ok){ q.type === 'mcq' ? mcq++ : tf++; }
+    else { wrong++; }
+    var ansText = q.type === 'mcq'
+      ? 'الإجابة الصحيحة: ' + q.answer + ') ' + q.options[LETTERS.indexOf(q.answer)]
+      : 'الإجابة الصحيحة: ' + q.answer;
+    rev.className = 'reveal show ' + (ok ? 'good' : 'bad');
+    rev.textContent = ok ? '✔ صح، ' + ansText : (chosen ? '✘ غلط، ' : 'متحلّش، ') + ansText;
+  });
+  var total = mcq + tf;
+  var pct = Math.round(total / QS.length * 100);
+  var color = pct >= 85 ? '#1e8e5a' : pct >= 60 ? '#c98a12' : '#c0342b';
+  var circle = document.getElementById('circle');
+  circle.style.background = 'conic-gradient(' + color + ' ' + (pct*3.6) + 'deg, #e6ebf2 0)';
+  document.getElementById('circleIn').innerHTML = ar(total) + '<small>من ' + ar(QS.length) + '</small>';
+  document.getElementById('bdTf').textContent = ar(tf) + ' من ٥٠';
+  document.getElementById('bdMcq').textContent = ar(mcq) + ' من ٥٠';
+  document.getElementById('bdWrong').textContent = ar(wrong);
+  var name = document.getElementById('who').value.trim();
+  var v = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'كويس جدًا' : pct >= 50 ? 'محتاج مراجعة' : 'راجع الملخص تاني';
+  document.getElementById('verdict').textContent = (name ? name + '، ' : '') + v + ' (' + ar(pct) + '٪)';
+  document.getElementById('verdictSub').textContent = 'الأسئلة اللي تحت حمرا دي محتاجة مراجعة، والإجابة الصح ظاهرة جنبها.';
+  var res = document.getElementById('result');
+  res.classList.add('show');
+  var hero = document.querySelector('.hero');
+  hero.parentNode.insertBefore(res, hero.nextSibling);
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('submitBtn').textContent = 'الدرجة ظاهرة فوق';
+  document.getElementById('submitBtn').disabled = true;
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retry').addEventListener('click', function(){
+  location.reload();
+});
+document.getElementById('topBtn').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+build();
+updateProgress();
+</script>
+</body>
+</html>
+
