@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a5fb4">
+<title>امتحان شامل: الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a5fb4; --blue-dark:#154a8c; --blue-soft:#eaf1fb;
+  --ink:#16202e; --muted:#6b7684; --line:#dfe5ec; --bg:#f4f6f9;
+  --ok:#1e8e5a; --ok-soft:#e6f5ee; --bad:#c0342b; --bad-soft:#fdecea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 120px}
+.hero{
+  background:linear-gradient(135deg,var(--blue),#2f7ad1);color:#fff;
+  border-radius:16px;padding:22px 20px;box-shadow:0 8px 24px rgba(26,95,180,.22);
+}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.5}
+.hero p{margin:0;font-size:14px;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:4px 10px;border-radius:999px;font-size:12.5px}
+.namebox{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-top:14px}
+.namebox label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.namebox input{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:15px;background:#fbfcfe}
+.namebox input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.tip{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:11px 14px;margin-top:12px;font-size:13.5px;color:#6b5320;line-height:1.75}
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sechead .bar{width:5px;height:26px;border-radius:3px;background:var(--blue)}
+.sechead h2{margin:0;font-size:17.5px;font-weight:700;color:var(--blue-dark)}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-weight:400}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:0 0 12px;transition:border-color .15s,box-shadow .15s}
+.q.answered{border-color:#bcd4ef}
+.q.correct{border-color:#9fd6b8;background:#fbfefc}
+.q.wrong{border-color:#f0b6b1;background:#fffbfa}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue-dark);font-weight:700;font-size:14px;display:flex;
+  align-items:center;justify-content:center;margin-top:2px}
+.qtext{font-size:15.5px;font-weight:600;margin:0;flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14.5px;
+  background:#fbfcfe;transition:all .12s}
+.opt:hover{border-color:#bcd4ef;background:var(--blue-soft)}
+.opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;
+  border:2px solid #c3ccd8;border-radius:50%;flex:0 0 18px;margin:0;
+  display:grid;place-content:center;background:#fff;cursor:pointer}
+.opt input:checked{border-color:var(--blue);background:var(--blue)}
+.opt input:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.is-answer{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-chosen-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .letter{font-weight:700;color:var(--blue-dark);min-width:16px}
+.reveal{margin-top:10px;font-size:13.5px;padding:8px 11px;border-radius:9px;display:none}
+.reveal.show{display:block}
+.reveal.good{background:var(--ok-soft);color:#166b45}
+.reveal.bad{background:var(--bad-soft);color:#8f2822}
+.submitbar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);padding:12px 14px;
+  box-shadow:0 -4px 18px rgba(22,32,46,.07);backdrop-filter:blur(6px)}
+.submitbar .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.progress{flex:1;font-size:13px;color:var(--muted)}
+.progress b{color:var(--blue-dark)}
+.bar-out{height:7px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar-in{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weight:700}
+.btn-main{background:var(--blue);color:#fff;padding:13px 26px;font-size:15.5px;
+  box-shadow:0 6px 16px rgba(26,95,180,.28)}
+.btn-main:hover{background:var(--blue-dark)}
+.btn-main:disabled{background:#a9b6c6;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark);padding:12px 22px;font-size:15px}
+.result{background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:22px;margin-top:18px;display:none;box-shadow:0 6px 20px rgba(22,32,46,.06)}
+.result.show{display:block}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.circle{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 104px;font-weight:700}
+.circle .in{width:84px;height:84px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.circle .in small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:-4px}
+.score h3{margin:0 0 4px;font-size:19px}
+.score p{margin:0;color:var(--muted);font-size:14px}
+.breakdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bd{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bd b{display:block;font-size:19px}
+.bd span{font-size:12.5px;color:var(--muted)}
+.bd.ok b{color:var(--ok)} .bd.bad b{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .hero h1{font-size:19px}
+  .btn-main{width:100%}
+  .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .progress{text-align:center}
+}
+.pagenav{display:flex;gap:8px;margin:0 0 14px}
+.pagenav a{flex:1;min-width:0;text-align:center;text-decoration:none;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:9px 5px;font-size:12.5px;
+  font-weight:600;color:var(--blue-dark);line-height:1.4}
+.pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 4px 12px rgba(26,95,180,.22)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagenav">
+    <a href="./index.html">١) التسلسل الزمني</a>
+    <a href="./classification.html">٢) تصنيف الأجهزة</a>
+    <a href="./comprehensive.html" class="active">٣) شامل الفصل الأول</a>
+  </div>
+  <div class="hero">
+    <h1>امتحان شامل: الفصل الأول</h1>
+    <p>٥٠ سؤالًا على الفصل الأول كله: تعريف الكمبيوتر، الأساس النظري والبوابات المنطقية، التطور التاريخي والأجهزة المهمة، ثم التصنيف. المستوى صعب، وفيه مقارنات واستنتاجات، ومن غير أسئلة تواريخ.</p>
+    <div class="meta">
+      <span class="chip">٣٥ صح أم خطأ</span>
+      <span class="chip">١٥ اختيار من متعدد</span>
+      <span class="chip">المستوى: صعب</span>
+      <span class="chip">الدرجة من ٥٠</span>
+    </div>
+  </div>
+
+  <div class="namebox">
+    <label for="who">الاسم (اختياري)</label>
+    <input id="who" type="text" placeholder="اكتب اسمك هنا" autocomplete="name">
+  </div>
+
+  <div class="tip">نصيحة: حل الأسئلة من غير ما تبص على الإجابات، وخصوصًا أسئلة المقارنة بين الأجهزة؛ لأنها بتكشف إذا كنت فاهم الفرق فعلًا ولا حافظ أسماء الأجهزة بس.</div>
+
+  <div id="form"></div>
+
+  <div class="result" id="result">
+    <div class="score">
+      <div class="circle" id="circle"><div class="in" id="circleIn">٠<small>من ٥٠</small></div></div>
+      <div>
+        <h3 id="verdict"></h3>
+        <p id="verdictSub"></p>
+      </div>
+    </div>
+    <div class="breakdown">
+      <div class="bd ok"><b id="bdTf">٠</b><span>صح أم خطأ (٣٥)</span></div>
+      <div class="bd ok"><b id="bdMcq">٠</b><span>اختيار من متعدد (١٥)</span></div>
+      <div class="bd bad"><b id="bdWrong">٠</b><span>إجابات غلط</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="retry">حل تاني من الأول</button>
+      <button class="btn-ghost" id="topBtn">فوق للأسئلة</button>
+    </div>
+  </div>
+
+  <div class="foot">امتحان شامل: الفصل الأول — 50 سؤالًا</div>
+</div>
+
+<div class="submitbar" id="submitbar">
+  <div class="inner">
+    <div class="progress">
+      <div><b id="answered">٠</b> من 50 تمت الإجابة</div>
+      <div class="bar-out"><div class="bar-in" id="bar"></div></div>
+    </div>
+    <button class="btn-main" id="submitBtn" disabled>سلّم وشوف الدرجة</button>
+  </div>
+</div>
+
+<script>
+var QS = [{"n": 1, "type": "tf", "q": "أثبت كلود شانون إمكانية تحويل الجبر البولياني إلى دوائر كهربائية ومفاتيح، وهو ما شكّل الأساس النظري للبوابات المنطقية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 2, "type": "tf", "q": "البوابات المنطقية هي مكونات مادية لا يمكن تنفيذها إلا باستخدام الصمامات المفرغة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 3, "type": "tf", "q": "يمكن تصنيع البوابات المنطقية باستخدام تقنيات مختلفة، مثل الصمامات المفرغة والترانزستورات والرقائق الدقيقة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 4, "type": "tf", "q": "اعتمد الكمبيوتر الألماني Z3 على الصمامات المفرغة لتنفيذ العمليات المنطقية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 5, "type": "tf", "q": "استخدم Z3 المرحلات الكهرومغناطيسية التي تعتمد على حركة ميكانيكية لفتح وإغلاق الدوائر.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 6, "type": "tf", "q": "يُعد جهاز ABC أول كمبيوتر رقمي إلكتروني وفقًا للمادة، لكنه لم يكن جهازًا عامًا قابلًا لإعادة البرمجة لمهام مختلفة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 7, "type": "tf", "q": "كان جهاز ABC قادرًا على تنفيذ أي نوع من العمليات الحسابية بمجرد تغيير البرنامج المستخدم.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 8, "type": "tf", "q": "تميز جهاز Colossus بأنه إلكتروني وقابل للبرمجة، لكنه صُمم لمهمة محددة وهي فك الشفرات.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 9, "type": "tf", "q": "كانت آلة Enigma كمبيوترًا إلكترونيًا رقميًا عامًا للأغراض المختلفة.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 10, "type": "tf", "q": "تمثل البوابات المنطقية الفكرة الرياضية، بينما تمثل الصمامات والترانزستورات والرقائق وسائل لتنفيذها ماديًا.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 11, "type": "tf", "q": "تميز جهاز ENIAC بأنه إلكتروني ورقمي وقابل للبرمجة وعام الأغراض.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 12, "type": "tf", "q": "كان جهاز ENIAC يمتلك ذاكرة داخلية متطورة تسمح بتخزين البرامج دون الحاجة إلى إعادة ضبط يدوية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 13, "type": "tf", "q": "يشير مصطلح Debugging إلى عملية تصحيح الأخطاء البرمجية في البرامج أو أنظمة التشغيل.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 14, "type": "tf", "q": "استخدم جهاز UNIVAC I الترانزستورات بدلًا من الصمامات المفرغة، وهو ما جعله أصغر حجمًا.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 15, "type": "tf", "q": "تميز UNIVAC I باستخدام الأشرطة المغناطيسية في إدخال وتخزين البيانات بدلًا من الاعتماد على البطاقات المثقبة فقط.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 16, "type": "tf", "q": "يؤدي الترانزستور وظيفة مشابهة للصمام المفرغ، لكنه أصغر حجمًا ويستهلك كهرباء أقل وينتج حرارة أقل.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 17, "type": "tf", "q": "أدى ظهور الدوائر المتكاملة IC إلى تجميع مكونات إلكترونية داخل شرائح صغيرة، مما ساعد على تقليل حجم الأجهزة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 18, "type": "tf", "q": "اعتمد IBM System/360 على إنتاج أجهزة مختلفة غير متوافقة، بحيث لا يمكنها تشغيل البرامج نفسها.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 19, "type": "tf", "q": "ساعدت تقنية SLT في جعل أجهزة IBM System/360 أصغر وأسرع من خلال الاستغناء عن الصمامات والترانزستورات المنفصلة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 20, "type": "tf", "q": "كان من مميزات IBM System/360 تقديم مفهوم التوافق بين أفراد عائلة الأجهزة، بحيث يمكنها تشغيل البرامج نفسها.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 21, "type": "tf", "q": "استخدمت أبحاث ناسا أجهزة كمبيوتر لحساب موضع القمر بالنسبة إلى الأرض مع حساب الزمن خلال رحلات أبولو.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 22, "type": "tf", "q": "كان جهاز Xerox Alto مهمًا بسبب تقديمه واجهة المستخدم الرسومية والماوس، رغم أنه لم يُطرح تجاريًا للجمهور الواسع.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 23, "type": "tf", "q": "تميز MITS Altair بأنه جهاز جاهز للاستخدام ومرفق به لوحة مفاتيح وشاشة منذ البداية.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 24, "type": "tf", "q": "حقق جهاز Tandy نجاحًا بسبب اشتماله على لوحة مفاتيح وشاشة من نوع CRT.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 25, "type": "tf", "q": "تميز Apple II بذاكرة كبيرة وبرامج تطبيقية ومحرك أقراص مرنة ورسومات ملونة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 26, "type": "tf", "q": "كانت أهمية IBM PC في أنه أثبت أن الكمبيوتر الشخصي يمكن أن يصبح جزءًا أساسيًا من الأعمال التجارية والصناعية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 27, "type": "tf", "q": "ساهم Macintosh في تسهيل استخدام الكمبيوتر للمستخدمين الجدد من خلال واجهة المستخدم الرسومية GUI.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 28, "type": "tf", "q": "ارتبط ظهور LaserWriter بإحداث تطور مهم في مجال الطباعة المكتبية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 29, "type": "tf", "q": "يُعد الكمبيوتر الشخصي مناسبًا للأفراد والمؤسسات الصغيرة، بينما يُستخدم Mainframe غالبًا لإدارة كميات ضخمة من البيانات داخل المؤسسات الكبيرة.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 30, "type": "tf", "q": "يمكن للكمبيوتر الرئيسي Mainframe توزيع قدراته على عدة مستخدمين من خلال أجهزة طرفية.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 31, "type": "tf", "q": "الكمبيوتر العملاق Supercomputer هو الخيار الأنسب للاستخدام الشخصي اليومي بسبب انخفاض تكلفته وصغر حجمه.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 32, "type": "tf", "q": "يمكن تصنيف الكمبيوتر حسب الحجم أو المكون البرمجي أو نظام التشغيل، وهي طرق تصنيف مختلفة وليست تصنيفًا واحدًا.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 33, "type": "tf", "q": "يمكن تشغيل البرامج التطبيقية دون الحاجة إلى نظام تشغيل يدير مكونات الكمبيوتر ويربط المستخدم بالجهاز.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 34, "type": "tf", "q": "البرامج مفتوحة المصدر لا تسمح للمستخدم بالاطلاع على كود البرنامج، لكنها تسمح له باستخدامه مجانًا فقط.", "options": ["صح", "خطأ"], "answer": "خطأ"}, {"n": 35, "type": "tf", "q": "يتميز نظام MS-DOS باستخدام واجهة سطر الأوامر CLI، بينما يتميز Windows بواجهة رسومية GUI سهلة الاستخدام.", "options": ["صح", "خطأ"], "answer": "صح"}, {"n": 36, "type": "mcq", "q": "أي العبارات التالية تصف العلاقة الصحيحة بين البوابات المنطقية وتقنيات تصنيعها؟", "options": ["البوابات المنطقية هي الصمامات المفرغة فقط.", "البوابات المنطقية فكرة رياضية يمكن تنفيذها بتقنيات مادية مختلفة.", "البوابات المنطقية لا تعتمد على النظام الثنائي.", "البوابات المنطقية ظهرت فقط مع الرقائق الدقيقة."], "answer": "ب"}, {"n": 37, "type": "mcq", "q": "جهاز إلكتروني رقمي صُمم لحل المعادلات الخطية، لكنه لم يكن قابلًا لإعادة البرمجة لأداء وظائف مختلفة، هو:", "options": ["Z3", "ABC", "ENIAC", "UNIVAC I"], "answer": "ب"}, {"n": 38, "type": "mcq", "q": "ما الفرق الأساسي بين Z3 وABC وفقًا للمادة؟", "options": ["كلاهما اعتمد على الصمامات المفرغة.", "Z3 استخدم المرحلات الكهرومغناطيسية، بينما ABC استخدم الصمامات المفرغة.", "ABC كان كهروميكانيكيًا، بينما Z3 كان إلكترونيًا.", "كلاهما كان قابلًا للبرمجة العامة."], "answer": "ب"}, {"n": 39, "type": "mcq", "q": "أي الأجهزة التالية جمع بين كونه إلكترونيًا وقابلًا للبرمجة، لكنه ظل مخصصًا لمهمة محددة؟", "options": ["Colossus", "ENIAC", "Apple II", "IBM System/360"], "answer": "أ"}, {"n": 40, "type": "mcq", "q": "ما الخاصية التي تميز ENIAC عن ABC وفقًا للمادة؟", "options": ["استخدام المرحلات الكهرومغناطيسية.", "كونه جهازًا مخصصًا لحل المعادلات الخطية فقط.", "كونه قابلًا للبرمجة وعام الأغراض.", "استخدام الترانزستورات بدلًا من الصمامات المفرغة."], "answer": "ج"}, {"n": 41, "type": "mcq", "q": "أي من التالي يفسر بشكل أدق أهمية الترانزستور مقارنة بالصمام المفرغ؟", "options": ["أكبر حجمًا ويستهلك طاقة أعلى.", "أصغر حجمًا ويستهلك طاقة أقل وينتج حرارة أقل.", "لا يؤدي وظيفة إلكترونية.", "لا يمكن استخدامه في الدوائر المنطقية."], "answer": "ب"}, {"n": 42, "type": "mcq", "q": "ما التقنية التي ساعدت على دمج المكونات الإلكترونية داخل شرائح صغيرة؟", "options": ["Magnetic Tapes", "Punched Cards", "Integrated Circuits", "Relays"], "answer": "ج"}, {"n": 43, "type": "mcq", "q": "ما الميزة الأساسية التي قدمتها عائلة IBM System/360؟", "options": ["منع تشغيل البرامج المشتركة بين الأجهزة.", "التوافق بين أجهزة العائلة وإمكانية تشغيل البرامج نفسها.", "الاعتماد على المرحلات الميكانيكية.", "الاستغناء عن أنظمة التشغيل."], "answer": "ب"}, {"n": 44, "type": "mcq", "q": "جهاز ارتبط بتقديم واجهة المستخدم الرسومية والماوس، وكان نقطة تحول رغم عدم طرحه تجاريًا للجمهور الواسع:", "options": ["MITS Altair", "Xerox Alto", "UNIVAC I", "ABC"], "answer": "ب"}, {"n": 45, "type": "mcq", "q": "أي مقارنة صحيحة بين MITS Altair وTandy؟", "options": ["كلاهما احتوى على شاشة ولوحة مفاتيح مدمجتين.", "Altair كان يُباع في صورة أجزاء مفككة، بينما تميز Tandy بوجود لوحة مفاتيح وشاشة CRT.", "Tandy لم يحتوِ على شاشة.", "Altair تميز بالرسومات الملونة ومحرك الأقراص المرنة."], "answer": "ب"}, {"n": 46, "type": "mcq", "q": "إذا كانت مؤسسة تحتاج إلى معالجة وتخزين كميات ضخمة من البيانات وتوزيع القدرة على عدد كبير من المستخدمين، فإن الأنسب هو:", "options": ["Notebook", "Mainframe", "Smart TV", "Wearable Computer"], "answer": "ب"}, {"n": 47, "type": "mcq", "q": "أي من التالي يمثل تصنيفًا صحيحًا للبرمجيات؟", "options": ["Hardware وMainframe.", "Operating System وApplications.", "Desktop وTower.", "Laptop وSupercomputer."], "answer": "ب"}, {"n": 48, "type": "mcq", "q": "برنامج يسمح للمستخدم بالاطلاع على كود المصدر وتعديله، ويحتاج ذلك إلى خبرة برمجية، يصنف على أنه:", "options": ["Commercial Software", "Freeware فقط", "Open Source Software", "Hardware"], "answer": "ج"}, {"n": 49, "type": "mcq", "q": "مستخدم يتعامل مع الكمبيوتر من خلال كتابة الأوامر بدلًا من النوافذ والأيقونات، ويحتاج إلى نظام سريع لا يستهلك موارد كبيرة، فأي نظام يناسب هذا الوصف؟", "options": ["Microsoft Windows", "MS-DOS", "Smart TV", "Android Application"], "answer": "ب"}, {"n": 50, "type": "mcq", "q": "أي العبارات التالية تصف Linux وفقًا للمادة؟", "options": ["نظام مغلق المصدر ومدفوع.", "نظام مفتوح المصدر، مجاني، ويتميز بالاستقرار والإدارة الفعالة للذاكرة.", "برنامج تطبيقي لمعالجة الصور.", "نظام يعتمد على واجهة سطر الأوامر فقط ولا يمكن تعديله."], "answer": "ب"}];
+var LETTERS = ['أ','ب','ج','د'];
+var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+
+var formEl = document.getElementById('form');
+var answered = {};
+var submitted = false;
+
+function build(){
+  var html = '';
+  var inMcq = false;
+  QS.forEach(function(q, i){
+    if (i === 0){
+      html += '<div class="sechead"><span class="bar"></span><h2>أولًا: صح أم خطأ <span class="cnt">(٣٥ سؤال)</span></h2></div>';
+    }
+    if (q.type === 'mcq' && !inMcq){
+      inMcq = true;
+      html += '<div class="sechead"><span class="bar"></span><h2>ثانيًا: اختر الإجابة الصحيحة <span class="cnt">(١٥ سؤال)</span></h2></div>';
+    }
+    html += '<div class="q" id="q'+q.n+'">';
+    html += '<div class="qhead"><div class="num">'+ar(q.n)+'</div><p class="qtext">'+esc(q.q)+'</p></div>';
+    html += '<div class="opts'+(q.type==='tf'?' tf':'')+'">';
+    q.options.forEach(function(opt, j){
+      var val = q.type === 'mcq' ? LETTERS[j] : opt;
+      var label = q.type === 'mcq' ? '<span class="letter">'+LETTERS[j]+')</span>' : '';
+      html += '<label class="opt" data-q="'+q.n+'" data-v="'+val+'">'
+           + '<input type="radio" name="q'+q.n+'" value="'+val+'">'+label
+           + '<span>'+esc(opt)+'</span></label>';
+    });
+    html += '</div><div class="reveal" id="rev'+q.n+'"></div></div>';
+  });
+  formEl.innerHTML = html;
+  formEl.addEventListener('change', onChange);
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function onChange(e){
+  if (submitted || !e.target.matches('input[type=radio]')) return;
+  var name = e.target.name;
+  var n = +name.slice(1);
+  answered[n] = e.target.value;
+  var card = document.getElementById('q'+n);
+  card.classList.add('answered');
+  card.querySelectorAll('.opt').forEach(function(l){
+    l.classList.toggle('sel', l.dataset.v === e.target.value);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  var c = Object.keys(answered).length;
+  document.getElementById('answered').textContent = ar(c);
+  document.getElementById('bar').style.width = (c / QS.length * 100) + '%';
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = c === 0;
+  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم (فاضل ' + ar(QS.length - c) + ')';
+}
+
+function grade(){
+  if (Object.keys(answered).length === 0) return;
+  var unanswered = QS.length - Object.keys(answered).length;
+  if (unanswered > 0 && !confirm('فيه ' + ar(unanswered) + ' سؤال من غير إجابة وهيتحسبوا غلط. تسلّم؟')) return;
+  submitted = true;
+  var mcq = 0, tf = 0, wrong = 0;
+  QS.forEach(function(q){
+    var chosen = answered[q.n] || null;
+    var card = document.getElementById('q'+q.n);
+    var rev = document.getElementById('rev'+q.n);
+    var ok = chosen === q.answer;
+    card.classList.add(ok ? 'correct' : 'wrong');
+    card.querySelectorAll('.opt').forEach(function(l){
+      l.classList.remove('sel');
+      if (l.dataset.v === q.answer) l.classList.add('is-answer');
+      if (chosen && l.dataset.v === chosen && !ok) l.classList.add('is-chosen-wrong');
+      var inp = l.querySelector('input'); inp.disabled = true;
+    });
+    if (ok){ q.type === 'mcq' ? mcq++ : tf++; }
+    else { wrong++; }
+    var ansText = q.type === 'mcq'
+      ? 'الإجابة الصحيحة: ' + q.answer + ') ' + q.options[LETTERS.indexOf(q.answer)]
+      : 'الإجابة الصحيحة: ' + q.answer;
+    rev.className = 'reveal show ' + (ok ? 'good' : 'bad');
+    rev.textContent = ok ? '✔ صح، ' + ansText : (chosen ? '✘ غلط، ' : 'متحلّش، ') + ansText;
+  });
+  var total = mcq + tf;
+  var pct = Math.round(total / QS.length * 100);
+  var color = pct >= 85 ? '#1e8e5a' : pct >= 60 ? '#c98a12' : '#c0342b';
+  var circle = document.getElementById('circle');
+  circle.style.background = 'conic-gradient(' + color + ' ' + (pct*3.6) + 'deg, #e6ebf2 0)';
+  document.getElementById('circleIn').innerHTML = ar(total) + '<small>من ' + ar(QS.length) + '</small>';
+  document.getElementById('bdTf').textContent = ar(tf) + ' من ٣٥';
+  document.getElementById('bdMcq').textContent = ar(mcq) + ' من ١٥';
+  document.getElementById('bdWrong').textContent = ar(wrong);
+  var name = document.getElementById('who').value.trim();
+  var v = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'كويس جدًا' : pct >= 50 ? 'محتاج مراجعة' : 'راجع الملخص تاني';
+  document.getElementById('verdict').textContent = (name ? name + '، ' : '') + v + ' (' + ar(pct) + '٪)';
+  document.getElementById('verdictSub').textContent = 'الأسئلة اللي تحت حمرا دي محتاجة مراجعة، والإجابة الصح ظاهرة جنبها.';
+  var res = document.getElementById('result');
+  res.classList.add('show');
+  var hero = document.querySelector('.hero');
+  hero.parentNode.insertBefore(res, hero.nextSibling);
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('submitBtn').textContent = 'الدرجة ظاهرة فوق';
+  document.getElementById('submitBtn').disabled = true;
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retry').addEventListener('click', function(){
+  location.reload();
+});
+document.getElementById('topBtn').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+build();
+updateProgress();
+</script>
+</body>
+</html>
+
