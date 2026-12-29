@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a5fb4">
+<title>امتحان: كيمياء — الفصل الأول (١٠٠ سؤال)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a5fb4; --blue-dark:#154a8c; --blue-soft:#eaf1fb;
+  --ink:#16202e; --muted:#6b7684; --line:#dfe5ec; --bg:#f4f6f9;
+  --ok:#1e8e5a; --ok-soft:#e6f5ee; --bad:#c0342b; --bad-soft:#fdecea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 120px}
+.hero{
+  background:linear-gradient(135deg,var(--blue),#2f7ad1);color:#fff;
+  border-radius:16px;padding:22px 20px;box-shadow:0 8px 24px rgba(26,95,180,.22);
+}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.5}
+.hero p{margin:0;font-size:14px;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:4px 10px;border-radius:999px;font-size:12.5px}
+.namebox{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-top:14px}
+.namebox label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.namebox input{width:100%;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:15px;background:#fbfcfe}
+.namebox input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.tip{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:11px 14px;margin-top:12px;font-size:13.5px;color:#6b5320;line-height:1.75}
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sechead .bar{width:5px;height:26px;border-radius:3px;background:var(--blue)}
+.sechead h2{margin:0;font-size:17.5px;font-weight:700;color:var(--blue-dark)}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-weight:400}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:0 0 12px;transition:border-color .15s,box-shadow .15s}
+.q.answered{border-color:#bcd4ef}
+.q.correct{border-color:#9fd6b8;background:#fbfefc}
+.q.wrong{border-color:#f0b6b1;background:#fffbfa}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue-dark);font-weight:700;font-size:14px;display:flex;
+  align-items:center;justify-content:center;margin-top:2px}
+.qtext{font-size:15.5px;font-weight:600;margin:0;flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14.5px;
+  background:#fbfcfe;transition:all .12s}
+.opt:hover{border-color:#bcd4ef;background:var(--blue-soft)}
+.opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;
+  border:2px solid #c3ccd8;border-radius:50%;flex:0 0 18px;margin:0;
+  display:grid;place-content:center;background:#fff;cursor:pointer}
+.opt input:checked{border-color:var(--blue);background:var(--blue)}
+.opt input:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.is-answer{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-chosen-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .letter{font-weight:700;color:var(--blue-dark);min-width:16px}
+.reveal{margin-top:10px;font-size:13.5px;padding:8px 11px;border-radius:9px;display:none}
+.reveal.show{display:block}
+.reveal.good{background:var(--ok-soft);color:#166b45}
+.reveal.bad{background:var(--bad-soft);color:#8f2822}
+.submitbar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);padding:12px 14px;
+  box-shadow:0 -4px 18px rgba(22,32,46,.07);backdrop-filter:blur(6px)}
+.submitbar .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.progress{flex:1;font-size:13px;color:var(--muted)}
+.progress b{color:var(--blue-dark)}
+.bar-out{height:7px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar-in{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weight:700}
+.btn-main{background:var(--blue);color:#fff;padding:13px 26px;font-size:15.5px;
+  box-shadow:0 6px 16px rgba(26,95,180,.28)}
+.btn-main:hover{background:var(--blue-dark)}
+.btn-main:disabled{background:#a9b6c6;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--blue-soft);color:var(--blue-dark);padding:12px 22px;font-size:15px}
+.result{background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:22px;margin-top:18px;display:none;box-shadow:0 6px 20px rgba(22,32,46,.06)}
+.result.show{display:block}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.circle{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 104px;font-weight:700}
+.circle .in{width:84px;height:84px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.circle .in small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:-4px}
+.score h3{margin:0 0 4px;font-size:19px}
+.score p{margin:0;color:var(--muted);font-size:14px}
+.breakdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bd{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bd b{display:block;font-size:19px}
+.bd span{font-size:12.5px;color:var(--muted)}
+.bd.ok b{color:var(--ok)} .bd.bad b{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:520px){
+  .pagenav a{font-size:11px;padding:8px 3px}
+  .opts{grid-template-columns:1fr}
+  .hero h1{font-size:19px}
+  .btn-main{width:100%}
+  .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .progress{text-align:center}
+}
+.pagenav{display:flex;gap:8px;margin:0 0 14px}
+.pagenav a{flex:1;min-width:0;text-align:center;text-decoration:none;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:9px 5px;font-size:12.5px;
+  font-weight:600;color:var(--blue-dark);line-height:1.4}
+.pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 4px 12px rgba(26,95,180,.22)}
+
+.topic{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.topic .dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.topic span{font-size:13.5px;font-weight:700;color:var(--blue-dark);background:var(--blue-soft);
+  padding:4px 12px;border-radius:999px}
+.tip{background:#fff;border:1px solid var(--line);border-right:4px solid var(--blue);
+  border-radius:12px;padding:12px 14px;font-size:13.5px;color:#3a4656;margin-top:14px}
+.review{margin-top:18px}
+.review h3{margin:0 0 4px;font-size:17px;color:var(--bad)}
+.review p.sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.rq{background:#fff;border:1px solid #f0b6b1;border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.rq .rqhead{display:flex;gap:10px;align-items:flex-start}
+.rq .num{background:var(--bad-soft);color:#8f2822}
+.rq .qtext{font-size:15px}
+.ansrow{margin-top:10px;font-size:13.5px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:6px 11px;border-radius:9px;font-weight:600}
+.pill.mine{background:var(--bad-soft);color:#8f2822}
+.pill.right{background:var(--ok-soft);color:#166b45}
+.pill.none{background:#f1f3f6;color:var(--muted)}
+.expl{margin-top:8px;font-size:13px;color:#3a4656;background:#f7f9fc;border-radius:9px;padding:8px 11px}
+.allgood{background:var(--ok-soft);border:1px solid #9fd6b8;color:#166b45;border-radius:14px;
+  padding:16px;font-weight:700;text-align:center;font-size:16px;margin-top:16px}
+@media(max-width:520px){ .pagenav a{font-size:10px;padding:7px 2px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagenav">
+    <a href="./index.html">١) التسلسل الزمني</a>
+    <a href="./classification.html">٢) تصنيف الأجهزة</a>
+    <a href="./comprehensive.html">٣) شامل الفصل الأول</a>
+    <a href="./chapter2.html">٤) شامل الفصل الثاني</a>
+    <a href="./chemistry-ch1.html" class="active">٥) كيمياء الفصل الأول</a>
+  </div>
+  <div class="hero">
+    <h1>امتحان كيمياء: الفصل الأول</h1>
+    <p>١٠٠ سؤال على الفصل الأول كامل، من بنية الذرة والنماذج الذرية وأعداد الكم، والجدول الدوري والخواص الدورية، لحد التفاعلات والاتزان وأحماض وقواعد ومحاليل منظمة. أسئلة مستوى امتحان، فيها مقارنات وأرقام واستنتاجات.</p>
+    <div class="meta">
+      <span class="chip">٦٠ صح أم خطأ</span>
+      <span class="chip">٤٠ اختيار من متعدد</span>
+      <span class="chip">المستوى: صعب</span>
+      <span class="chip">الدرجة من ١٠٠</span>
+    </div>
+  </div>
+
+  <div class="namebox">
+    <label for="who">الاسم (اختياري)</label>
+    <input id="who" type="text" placeholder="اكتب اسمك هنا" autocomplete="name">
+  </div>
+
+  <div class="tip">حل كل الـ١٠٠ سؤال الأول وبعدين دوس "سلّم وشوف الدرجة". هتشوف درجتك، وبعدها الأسئلة اللي غلطت فيها بس مع الإجابة الصح.</div>
+
+  <div class="result" id="result">
+    <div class="score">
+      <div class="circle" id="circle"><div class="in" id="circleIn">٠<small>من ١٠٠</small></div></div>
+      <div>
+        <h3 id="verdict"></h3>
+        <p id="verdictSub"></p>
+      </div>
+    </div>
+    <div class="breakdown">
+      <div class="bd ok"><b id="bdTf">٠</b><span>صح أم خطأ (٦٠)</span></div>
+      <div class="bd ok"><b id="bdMcq">٠</b><span>اختيار من متعدد (٤٠)</span></div>
+      <div class="bd bad"><b id="bdWrong">٠</b><span>إجابات غلط</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="retry">حل تاني من الأول</button>
+      <button class="btn-ghost" id="topBtn">فوق للأسئلة</button>
+    </div>
+  </div>
+
+  <div class="review" id="review"></div>
+
+  <div id="form"></div>
+
+  <div class="foot">امتحان كيمياء — الفصل الأول — ١٠٠ سؤال</div>
+</div>
+
+<div class="submitbar" id="submitbar">
+  <div class="inner">
+    <div class="progress">
+      <div><b id="answered">٠</b> من ١٠٠ تمت الإجابة</div>
+      <div class="bar-out"><div class="bar-in" id="bar"></div></div>
+    </div>
+    <button class="btn-main" id="submitBtn" disabled>سلّم وشوف الدرجة</button>
+  </div>
+</div>
+
+<script>
+var QS = [{"n": 1, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "اقترح ديموقريطس أن المادة تتكون من جسيمات صغيرة غير قابلة للتجزئة أو التدمير، وكانت نظريته قائمة على أدلة تجريبية.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "كانت فكرة فلسفية بحتة دون أدلة تجريبية."}, {"n": 2, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "اعتمد دالتون في نظريته الذرية على قانون حفظ الكتلة وقانون النسب الثابتة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 3, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "افترض دالتون أن ذرات العنصر الواحد تختلف في خواصها، بينما تتشابه ذرات العناصر المختلفة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "ذرات العنصر الواحد تتشابه في الخواص وتختلف عن ذرات العناصر الأخرى وفقًا لنظريته."}, {"n": 4, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "أدى انحراف أشعة الكاثود عند تعرضها لمجال كهربائي أو مغناطيسي إلى استنتاج طومسون أنها تتكون من جسيمات سالبة الشحنة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 5, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "أثبت طومسون أن الإلكترونات تختلف باختلاف نوع المادة المصنوع منها الكاثود.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "لاحظ ثبات خصائصها بغض النظر عن نوع مادة الكاثود."}, {"n": 6, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "استخدم مليكان تجربة قطرة الزيت لقياس شحنة الإلكترون، واستفاد من نتائج طومسون في حساب كتلته.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 7, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "في تجربة مليكان، تُشحن الصفيحة العلوية بالسالب والسفلية بالموجب.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "العلوية موجبة والسفلية سالبة."}, {"n": 8, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "أثبتت تجربة رذرفورد أن معظم حجم الذرة فراغ، وأن معظم كتلتها تتركز في نواة صغيرة كثيفة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 9, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "ارتدت معظم جسيمات ألفا عند اصطدامها برقيقة الذهب في تجربة رذرفورد.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "مرت معظم الجسيمات دون انحراف."}, {"n": 10, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "افترض رذرفورد أن الإلكترونات تدور حول النواة في مدارات كبيرة، بينما تتركز معظم كتلة الذرة في النواة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 11, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "اكتشف تشادويك النيوترون عام 1932 نتيجة تجارب قصف البريليوم بجسيمات ألفا.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 12, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "يحمل البروتون شحنة سالبة، بينما يحمل الإلكترون شحنة موجبة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "البروتون موجب والإلكترون سالب."}, {"n": 13, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "النيوترون متعادل كهربائيًا، وتبلغ كتلته تقريبًا كتلة البروتون.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 14, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "عدد البروتونات هو الذي يحدد هوية العنصر الكيميائي، بينما تساهم النيوترونات في تحديد كتلته واستقرار نواته.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 15, "type": "tf", "topic": "بنية الذرة والنظريات والتجارب", "q": "في الذرة المتعادلة، يكون عدد البروتونات أكبر من عدد الإلكترونات.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "يتساوى عدد البروتونات والإلكترونات."}, {"n": 16, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "قدم بور نموذجه عام 1913 لمعالجة أوجه القصور في نموذج رذرفورد.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 17, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "افترض بور أن الإلكترونات تشع طاقة باستمرار أثناء دورانها في المدارات المستقرة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "لا تشع طاقة أثناء وجودها في المدارات المستقرة."}, {"n": 18, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "المستوى K هو أقرب مستويات الطاقة إلى النواة وأقلها طاقة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 19, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "تزداد طاقة مستويات الطاقة كلما اقتربنا من النواة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "تزداد الطاقة كلما ابتعدنا عن النواة."}, {"n": 20, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "يستطيع الإلكترون الانتقال من مستوى طاقة إلى آخر عن طريق امتصاص أو إشعاع كميات محددة من الطاقة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 21, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "يتسع مستوى الطاقة الرئيسي وفق نموذج بور لعدد أقصى من الإلكترونات يساوي 2n².", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 22, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "العدد الذري يساوي مجموع عدد البروتونات والنيوترونات داخل النواة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "هذا هو العدد الكتلي."}, {"n": 23, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "العدد الذري هو عدد البروتونات، ويساوي عدد الإلكترونات في الذرة المتعادلة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 24, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "العدد الكتلي يساوي عدد البروتونات مطروحًا منه عدد النيوترونات.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "العدد الكتلي = البروتونات + النيوترونات."}, {"n": 25, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "النظائر هي ذرات للعنصر نفسه لها نفس العدد الذري وتختلف في العدد الكتلي.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 26, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "تختلف النظائر الكيميائية للعنصر الواحد في عدد البروتونات.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "تختلف في عدد النيوترونات."}, {"n": 27, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "تتشابه النظائر في الخواص الكيميائية بسبب تطابق عدد البروتونات والإلكترونات فيها.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 28, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "الوزن الذري للعنصر الذي له نظائر متعددة يُحسب من متوسط أوزان نظائره دون مراعاة الوفرة الطبيعية.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "يجب مراعاة الوفرة الطبيعية لكل نظير."}, {"n": 29, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "الفلور والصوديوم والألومنيوم من أمثلة العناصر التي ذكر الكتاب أنها لا تمتلك نظائر.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 30, "type": "tf", "topic": "نموذج بور والعدد الذري والنظائر", "q": "وحدة الكتلة الذرية amu ترتبط بكتلة ذرة الكربون-12، وتساوي جزءًا واحدًا من 12 جزءًا منها.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 31, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "الطيف الذري هو مجموعة الأطوال الموجية للضوء التي تنبعث أو تمتص بواسطة الذرات.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 32, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "يمتلك كل عنصر طيفًا ذريًا مميزًا يمكن استخدامه في التعرف عليه.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 33, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "يحدد عدد الكم الرئيسي شكل الأوربيتال واتجاهه الفراغي.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "العدد الكمي الثانوي يحدد الشكل، والمغناطيسي يحدد الاتجاه الفراغي."}, {"n": 34, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "كلما زادت قيمة عدد الكم الرئيسي زادت طاقة الإلكترون وبعده عن النواة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 35, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "عدد الكم المغزلي يحدد اتجاه الحركة المغزلية للإلكترون، ويأخذ إحدى قيمتين هما +½ و−½.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 36, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "يمكن أن يحتوي الأوربيتال الواحد على ثلاثة إلكترونات بشرط اختلاف اتجاه الحركة المغزلية.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "الأوربيتال الواحد يستوعب إلكترونين كحد أقصى متعاكسي البرم."}, {"n": 37, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "يصف عدد الكم المغناطيسي الاتجاه الفراغي للأوربيتال.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 38, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "يحدد عدد الكم الثانوي مستوى الطاقة الرئيسي وبعد الإلكترون عن النواة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "هذا دور عدد الكم الرئيسي."}, {"n": 39, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "يتساوى عدد الإلكترونات مع عدد البروتونات في الذرة المتعادلة فقط.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 40, "type": "tf", "topic": "أعداد الكم والبناء الإلكتروني", "q": "تتحكم الإلكترونات بصورة أساسية في النشاط الكيميائي للعنصر من خلال فقدها أو اكتسابها أو مشاركتها.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 41, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "رتب مندليف العناصر وفقًا لأوزانها الذرية مع مراعاة التدرج في خواصها.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 42, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "يتم ترتيب العناصر في الجدول الدوري الحديث وفقًا لأوزانها الذرية.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "وفقًا لأعدادها الذرية."}, {"n": 43, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "يمكن تحديد الدورة التي يقع فيها العنصر من خلال عدد مستويات الطاقة الرئيسية المشغولة بالإلكترونات.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 44, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "يمكن تحديد المجموعة للعناصر الممثلة من خلال عدد إلكترونات مستوى الطاقة الرئيسي الأخير.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 45, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "يزداد نصف القطر الذري عمومًا عند الانتقال من اليسار إلى اليمين في الدورة الواحدة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "يقل نصف القطر الذري."}, {"n": 46, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "يزداد نصف القطر الذري عمومًا عند النزول إلى أسفل المجموعة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 47, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "تزداد طاقة التأين بزيادة نصف القطر الذري.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "العلاقة العامة عكسية."}, {"n": 48, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "تزداد السالبية الكهربية عمومًا من اليسار إلى اليمين في الدورة الواحدة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 49, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "نصف قطر الأيون السالب أكبر من نصف قطر ذرته المتعادلة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 50, "type": "tf", "topic": "الجدول الدوري والخواص الدورية", "q": "نصف قطر الأيون الموجب أكبر من نصف قطر ذرته المتعادلة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "الأيون الموجب أصغر عمومًا."}, {"n": 51, "type": "tf", "topic": "التفاعلات والاتزان الكيميائي", "q": "العامل الحفاز يزيد سرعة التفاعل الأمامي والعكسي، ولا يغير موضع الاتزان الكيميائي.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 52, "type": "tf", "topic": "التفاعلات والاتزان الكيميائي", "q": "التفاعلات الطاردة للحرارة تتميز بأن قيمة إنثالبي التفاعل موجبة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "قيمة إنثالبي التفاعل سالبة."}, {"n": 53, "type": "tf", "topic": "التفاعلات والاتزان الكيميائي", "q": "التفاعلات الماصة للحرارة يكون المحتوى الحراري للنواتج فيها أعلى من المتفاعلات.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 54, "type": "tf", "topic": "التفاعلات والاتزان الكيميائي", "q": "عند الاتزان الكيميائي تتساوى سرعة التفاعل الأمامي مع سرعة التفاعل العكسي.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 55, "type": "tf", "topic": "التفاعلات والاتزان الكيميائي", "q": "عند الاتزان الكيميائي تتساوى تراكيز المواد المتفاعلة والناتجة بالضرورة.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "تتساوى السرعتان وليس بالضرورة التراكيز."}, {"n": 56, "type": "tf", "topic": "التفاعلات والاتزان الكيميائي", "q": "زيادة الضغط في تفاعل إنتاج الأمونيا تؤدي إلى تقليل ناتج الأمونيا.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "زيادة الضغط ترجح الاتجاه الذي يقل فيه عدد مولات الغاز، وهو اتجاه تكوين الأمونيا."}, {"n": 57, "type": "tf", "topic": "الأحماض والقواعد والمحاليل المنظمة", "q": "وفقًا لأرهينيوس، الحمض مادة تعطي أيون الهيدروجين عند ذوبانها في الماء.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 58, "type": "tf", "topic": "الأحماض والقواعد والمحاليل المنظمة", "q": "وفقًا لبرونستد ولوري، القاعدة هي المادة التي تمنح بروتونًا.", "options": ["صح", "خطأ"], "answer": "خطأ", "expl": "القاعدة تستقبل البروتون."}, {"n": 59, "type": "tf", "topic": "الأحماض والقواعد والمحاليل المنظمة", "q": "حمض الهيدروكلوريك القوي ينتج أيونات هيدروجين أكثر من حمض الخليك الضعيف عند تساوي التركيز.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 60, "type": "tf", "topic": "الأحماض والقواعد والمحاليل المنظمة", "q": "المحلول المنظم يقاوم التغير الكبير في قيمة الرقم الهيدروجيني عند إضافة كميات صغيرة من حمض أو قاعدة.", "options": ["صح", "خطأ"], "answer": "صح", "expl": ""}, {"n": 61, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "العالم الذي اكتشف الإلكترون باستخدام أنبوبة أشعة الكاثود هو:", "options": ["دالتون", "طومسون", "رذرفورد", "تشادويك"], "answer": "ب", "expl": ""}, {"n": 62, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "التجربة التي استخدمت لقياس شحنة الإلكترون هي:", "options": ["تجربة رقيقة الذهب", "تجربة أشعة الكاثود", "تجربة قطرة الزيت", "تجربة قصف البريليوم"], "answer": "ج", "expl": ""}, {"n": 63, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "النتيجة الأساسية لتجربة رذرفورد هي:", "options": ["الذرة كرة مصمتة", "الإلكترونات موجبة الشحنة", "معظم حجم الذرة فراغ", "النيوترونات تدور حول النواة"], "answer": "ج", "expl": ""}, {"n": 64, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "العالم الذي اكتشف النيوترون هو:", "options": ["طومسون", "تشادويك", "مليكان", "بور"], "answer": "ب", "expl": ""}, {"n": 65, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "إذا كان عدد البروتونات في ذرة متعادلة يساوي 13، فإن عدد الإلكترونات يساوي:", "options": ["10", "12", "13", "26"], "answer": "ج", "expl": ""}, {"n": 66, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "ذرة تحتوي على 17 بروتونًا و18 نيوترونًا، فإن عددها الكتلي يساوي:", "options": ["17", "18", "35", "36"], "answer": "ج", "expl": ""}, {"n": 67, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "ذرتان لهما نفس العدد الذري ويختلفان في عدد النيوترونات تسميان:", "options": ["أيونات", "نظائر", "جزيئات", "متشابهات إلكترونية"], "answer": "ب", "expl": ""}, {"n": 68, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "إذا كان العدد الذري لعنصر يساوي 12 والعدد الكتلي 24، فإن عدد النيوترونات يساوي:", "options": ["10", "12", "24", "36"], "answer": "ب", "expl": ""}, {"n": 69, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "المستوى الذي يمتلك أقل طاقة في نموذج بور هو:", "options": ["L", "M", "N", "K"], "answer": "د", "expl": ""}, {"n": 70, "type": "mcq", "topic": "بنية الذرة والنموذج الذري", "q": "أقصى عدد من الإلكترونات يمكن أن يستوعبه مستوى الطاقة الرئيسي الثالث هو:", "options": ["8", "10", "18", "32"], "answer": "ج", "expl": ""}, {"n": 71, "type": "mcq", "topic": "أعداد الكم والبناء الإلكتروني", "q": "عدد الكم الذي يحدد مستوى الطاقة الرئيسي هو:", "options": ["الرئيسي", "الثانوي", "المغناطيسي", "المغزلي"], "answer": "أ", "expl": ""}, {"n": 72, "type": "mcq", "topic": "أعداد الكم والبناء الإلكتروني", "q": "عدد الكم الذي يحدد شكل الأوربيتال هو:", "options": ["الرئيسي", "الثانوي", "المغناطيسي", "المغزلي"], "answer": "ب", "expl": ""}, {"n": 73, "type": "mcq", "topic": "أعداد الكم والبناء الإلكتروني", "q": "عدد الكم الذي يحدد الاتجاه الفراغي للأوربيتال هو:", "options": ["الرئيسي", "الثانوي", "المغناطيسي", "المغزلي"], "answer": "ج", "expl": ""}, {"n": 74, "type": "mcq", "topic": "أعداد الكم والبناء الإلكتروني", "q": "القيم الممكنة لعدد الكم المغزلي هي:", "options": ["0 و1", "+1 و-1", "+½ و-½", "1 و2"], "answer": "ج", "expl": ""}, {"n": 75, "type": "mcq", "topic": "أعداد الكم والبناء الإلكتروني", "q": "أكبر عدد من الإلكترونات التي يمكن أن يشغلها المستوى الرئيسي الرابع هو:", "options": ["8", "18", "32", "16"], "answer": "ج", "expl": ""}, {"n": 76, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "يتم ترتيب العناصر في الجدول الدوري الحديث طبقًا لـ:", "options": ["الوزن الذري", "العدد الذري", "عدد النيوترونات", "الكتلة الحجمية"], "answer": "ب", "expl": ""}, {"n": 77, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "يقع عنصر الصوديوم Na وعدده الذري 11 في:", "options": ["الدورة الثانية والمجموعة الأولى", "الدورة الثالثة والمجموعة الأولى", "الدورة الثالثة والمجموعة الثانية", "الدورة الرابعة والمجموعة الأولى"], "answer": "ب", "expl": ""}, {"n": 78, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "عند الانتقال من اليسار إلى اليمين في الدورة الواحدة، فإن نصف القطر الذري عمومًا:", "options": ["يزداد", "يقل", "يظل ثابتًا", "يتضاعف"], "answer": "ب", "expl": ""}, {"n": 79, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "أي العناصر التالية يمتلك نصف قطر ذري أكبر؟", "options": ["Li", "Na", "K", "F"], "answer": "ج", "expl": ""}, {"n": 80, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "أي العناصر التالية يمتلك سالبية كهربية أكبر؟", "options": ["Na", "Li", "K", "Cl"], "answer": "د", "expl": ""}, {"n": 81, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "عند تحول ذرة متعادلة إلى أيون موجب، فإن نصف قطرها غالبًا:", "options": ["يزداد", "يقل", "لا يتغير", "يصبح صفرًا"], "answer": "ب", "expl": ""}, {"n": 82, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "عدد التأكسد للهيدروجين في المركب NaAlH₄ يساوي:", "options": ["+1", "-1", "+4", "-4"], "answer": "ب", "expl": ""}, {"n": 83, "type": "mcq", "topic": "الجدول الدوري والخواص الدورية", "q": "عدد التأكسد للنيتروجين في NH₃ يساوي:", "options": ["+3", "+1", "-3", "-1"], "answer": "ج", "expl": ""}, {"n": 84, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "إذا كان المحتوى الحراري للنواتج أقل من المتفاعلات، فإن التفاعل يكون:", "options": ["ماصًا للحرارة", "طاردًا للحرارة", "متزنًا دائمًا", "غير تلقائي بالضرورة"], "answer": "ب", "expl": ""}, {"n": 85, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "عند الاتزان الكيميائي الديناميكي:", "options": ["يتوقف التفاعل الأمامي", "يتوقف التفاعل العكسي", "تتساوى سرعة التفاعل الأمامي والعكسي", "تتساوى كميات المتفاعلات والنواتج"], "answer": "ج", "expl": ""}, {"n": 86, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "العامل الذي لا يغير موضع الاتزان الكيميائي هو:", "options": ["الضغط", "درجة الحرارة", "التركيز", "العامل الحفاز"], "answer": "د", "expl": ""}, {"n": 87, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "عند زيادة تركيز أحد المتفاعلات في نظام متزن، فإن النظام يميل إلى:", "options": ["استهلاك جزء من المادة المضافة", "إيقاف التفاعل", "زيادة تركيز المادة المضافة باستمرار", "عدم حدوث أي تغير"], "answer": "أ", "expl": ""}, {"n": 88, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "إذا كانت قيمة فرق الطاقة الحرة بين النواتج والمتفاعلات سالبة، فإن التفاعل:", "options": ["لا يمكن أن يحدث", "يمكن أن يحدث تلقائيًا وفقًا لاتجاه انخفاض الطاقة الحرة", "يحتاج دائمًا إلى عامل حفاز", "يكون ماصًا للحرارة بالضرورة"], "answer": "ب", "expl": ""}, {"n": 89, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "درجة الحرارة المطلقة بالكلفن عند درجة حرارة 27°C تساوي تقريبًا:", "options": ["246 K", "273 K", "300 K", "310 K"], "answer": "ج", "expl": ""}, {"n": 90, "type": "mcq", "topic": "التفاعلات والاتزان الكيميائي", "q": "في تفاعل إنتاج الأمونيا، تؤدي زيادة الضغط إلى:", "options": ["تقليل تكوين الأمونيا", "زيادة تكوين الأمونيا", "إيقاف التفاعل العكسي", "عدم التأثير على الاتزان"], "answer": "ب", "expl": ""}, {"n": 91, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "وفقًا لنظرية أرهينيوس، الحمض هو المادة التي تعطي عند ذوبانها في الماء:", "options": ["OH⁻", "H⁺", "Na⁺", "Cl⁻"], "answer": "ب", "expl": ""}, {"n": 92, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "وفقًا لنظرية برونستد ولوري، القاعدة هي المادة التي:", "options": ["تمنح بروتونًا", "تستقبل بروتونًا", "تمنح إلكترونًا دائمًا", "تستقبل نيوترونًا"], "answer": "ب", "expl": ""}, {"n": 93, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "العلاقة الصحيحة بين pH وpOH عند درجة الحرارة القياسية المستخدمة في المنهج هي:", "options": ["pH + pOH = 14", "pH - pOH = 14", "pH × pOH = 14", "pH ÷ pOH = 14"], "answer": "أ", "expl": ""}, {"n": 94, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "المحلول الذي قيمة pH له تساوي 3 يكون:", "options": ["قلويًا", "متعادلًا", "حمضيًا", "لا يمكن تحديده"], "answer": "ج", "expl": ""}, {"n": 95, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "عند زيادة تركيز أيون الهيدروجين في المحلول، فإن قيمة pH:", "options": ["تزداد", "تقل", "تظل ثابتة", "تصبح 14 دائمًا"], "answer": "ب", "expl": ""}, {"n": 96, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "عند مقارنة محلول HCl بمحلول حمض الخليك لهما نفس التركيز، فإن محلول HCl يمتلك:", "options": ["قيمة pH أكبر", "قيمة pH أقل", "قيمة pH مساوية", "لا يحتوي على أيونات هيدروجين"], "answer": "ب", "expl": ""}, {"n": 97, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "الحمض القوي يتميز بأنه:", "options": ["يتأين جزئيًا في الماء", "يتأين بدرجة كبيرة في الماء", "لا يتأين في الماء", "لا ينتج أيونات هيدروجين"], "answer": "ب", "expl": ""}, {"n": 98, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "عند إضافة كمية صغيرة من حمض إلى محلول منظم، فإن المحلول:", "options": ["تتغير قيمة pH فيه بشدة", "يقاوم التغير الكبير في قيمة pH", "يتحول دائمًا إلى قاعدة", "يفقد جميع أيونات الهيدروجين"], "answer": "ب", "expl": ""}, {"n": 99, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "وفقًا لنظرية لويس، الحمض هو المادة التي:", "options": ["تمنح زوجًا من الإلكترونات", "تستقبل زوجًا من الإلكترونات", "تمنح بروتونًا فقط", "تستقبل نيوترونًا"], "answer": "ب", "expl": ""}, {"n": 100, "type": "mcq", "topic": "الأحماض والقواعد والرقم الهيدروجيني", "q": "محلول هيدروكسيد الصوديوم NaOH يُصنف على أنه:", "options": ["حمض قوي", "حمض ضعيف", "قاعدة قوية", "محلول متعادل"], "answer": "ج", "expl": ""}];
+var LETTERS = ['أ','ب','ج','د'];
+var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+var formEl = document.getElementById('form');
+var answered = {};
+var submitted = false;
+
+function build(){
+  var html = '';
+  var inMcq = false, lastTopic = null;
+  QS.forEach(function(q, i){
+    if (i === 0){
+      html += '<div class="sechead"><span class="bar"></span><h2>أولًا: صح أم خطأ <span class="cnt">(٦٠ سؤال)</span></h2></div>';
+    }
+    if (q.type === 'mcq' && !inMcq){
+      inMcq = true;
+      html += '<div class="sechead"><span class="bar"></span><h2>ثانيًا: اختر الإجابة الصحيحة <span class="cnt">(٤٠ سؤال)</span></h2></div>';
+      lastTopic = null;
+    }
+    if (q.topic && q.topic !== lastTopic){
+      lastTopic = q.topic;
+      html += '<div class="topic"><span class="dot"></span><span>'+esc(q.topic)+'</span></div>';
+    }
+    html += '<div class="q" id="q'+q.n+'">';
+    html += '<div class="qhead"><div class="num">'+ar(q.n)+'</div><p class="qtext">'+esc(q.q)+'</p></div>';
+    html += '<div class="opts'+(q.type==='tf'?' tf':'')+'">';
+    q.options.forEach(function(opt, j){
+      var val = q.type === 'mcq' ? LETTERS[j] : opt;
+      var label = q.type === 'mcq' ? '<span class="letter">'+LETTERS[j]+')</span>' : '';
+      html += '<label class="opt" data-q="'+q.n+'" data-v="'+val+'">'
+           + '<input type="radio" name="q'+q.n+'" value="'+val+'">'+label
+           + '<span>'+esc(opt)+'</span></label>';
+    });
+    html += '</div></div>';
+  });
+  formEl.innerHTML = html;
+  formEl.addEventListener('change', onChange);
+}
+
+function onChange(e){
+  if (submitted || !e.target.matches('input[type=radio]')) return;
+  var n = +e.target.name.slice(1);
+  answered[n] = e.target.value;
+  var card = document.getElementById('q'+n);
+  card.classList.add('answered');
+  card.querySelectorAll('.opt').forEach(function(l){
+    l.classList.toggle('sel', l.dataset.v === e.target.value);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  var c = Object.keys(answered).length;
+  document.getElementById('answered').textContent = ar(c);
+  document.getElementById('bar').style.width = (c / QS.length * 100) + '%';
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = c === 0;
+  btn.textContent = c === QS.length ? 'سلّم وشوف الدرجة' : 'سلّم (فاضل ' + ar(QS.length - c) + ')';
+}
+
+function answerText(q){
+  if (q.type === 'mcq'){
+    var t = q.options[LETTERS.indexOf(q.answer)];
+    return q.answer + ') ' + t;
+  }
+  return q.answer;
+}
+
+function grade(){
+  if (Object.keys(answered).length === 0) return;
+  var unanswered = QS.length - Object.keys(answered).length;
+  if (unanswered > 0 && !confirm('فيه ' + ar(unanswered) + ' سؤال من غير إجابة وهيتحسبوا غلط. تسلّم؟')) return;
+  submitted = true;
+
+  var mcq = 0, tf = 0, wrong = [];
+  QS.forEach(function(q){
+    var chosen = answered[q.n] || null;
+    if (chosen === q.answer){ q.type === 'mcq' ? mcq++ : tf++; }
+    else { wrong.push({q:q, chosen:chosen}); }
+  });
+  var total = mcq + tf;
+  var pct = Math.round(total / QS.length * 100);
+
+  // result card
+  var color = pct >= 85 ? '#1e8e5a' : pct >= 60 ? '#c98a12' : '#c0342b';
+  var circle = document.getElementById('circle');
+  circle.style.background = 'conic-gradient(' + color + ' ' + (pct*3.6) + 'deg, #e6ebf2 0)';
+  document.getElementById('circleIn').innerHTML = ar(total) + '<small>من ' + ar(QS.length) + '</small>';
+  document.getElementById('bdTf').textContent = ar(tf) + ' من ٦٠';
+  document.getElementById('bdMcq').textContent = ar(mcq) + ' من ٤٠';
+  document.getElementById('bdWrong').textContent = ar(wrong.length);
+  var name = document.getElementById('who').value.trim();
+  var v = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'كويس جدًا' : pct >= 50 ? 'محتاج مراجعة' : 'راجع الفصل تاني';
+  document.getElementById('verdict').textContent = (name ? name + '، ' : '') + v + ' (' + ar(pct) + '٪)';
+  document.getElementById('verdictSub').textContent = wrong.length
+    ? 'تحت هتلاقي الأسئلة اللي غلطت فيها بس، وكل واحد جنبه الإجابة الصح.'
+    : 'مفيش ولا غلطة. الفصل كله تمام.';
+  document.getElementById('result').classList.add('show');
+
+  // wrong-only review
+  var rev = document.getElementById('review');
+  if (!wrong.length){
+    rev.innerHTML = '<div class="allgood">كل الـ١٠٠ صح — ١٠٠ من ١٠٠ 🎉</div>';
+  } else {
+    var h = '<h3>الأسئلة اللي غلطت فيها (' + ar(wrong.length) + ')</h3>'
+          + '<p class="sub">الإجابة الصح معلّمة بالأخضر، وإجابتك أنت بالأحمر.</p>';
+    wrong.forEach(function(w){
+      var q = w.q;
+      var mine = w.chosen
+        ? '<span class="pill mine">إجابتك: ' + esc(w.chosen === 'صح' || w.chosen === 'خطأ' ? w.chosen : (w.chosen + ') ' + q.options[LETTERS.indexOf(w.chosen)])) + '</span>'
+        : '<span class="pill none">سيبتها فاضية</span>';
+      h += '<div class="rq"><div class="rqhead"><div class="num">'+ar(q.n)+'</div><p class="qtext">'+esc(q.q)+'</p></div>'
+         + '<div class="ansrow">' + mine + '<span class="pill right">الصح: ' + esc(answerText(q)) + '</span></div>'
+         + (q.expl ? '<div class="expl">' + esc(q.expl) + '</div>' : '')
+         + '</div>';
+    });
+    rev.innerHTML = h;
+  }
+
+  // hide the exam so only the result and the wrong ones show
+  formEl.style.display = 'none';
+  document.getElementById('submitbar').style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retry').addEventListener('click', function(){ location.reload(); });
+document.getElementById('topBtn').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+build();
+updateProgress();
+</script>
+</body>
+</html>
