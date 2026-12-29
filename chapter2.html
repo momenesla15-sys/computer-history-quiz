@@ -104,15 +104,15 @@ button{font-family:inherit;border:0;border-radius:12px;cursor:pointer;font-weigh
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 @media(max-width:520px){
-  .pagenav a{font-size:10px;padding:7px 2px}
+  .pagenav a{font-size:10.5px;padding:7px 3px;flex:1 1 46%}
   .opts{grid-template-columns:1fr}
   .hero h1{font-size:19px}
   .btn-main{width:100%}
   .submitbar .inner{flex-direction:column-reverse;align-items:stretch;gap:8px}
   .progress{text-align:center}
 }
-.pagenav{display:flex;gap:8px;margin:0 0 14px}
-.pagenav a{flex:1;min-width:0;text-align:center;text-decoration:none;background:#fff;
+.pagenav{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.pagenav a{flex:1 1 30%;min-width:0;text-align:center;text-decoration:none;background:#fff;
   border:1px solid var(--line);border-radius:12px;padding:9px 5px;font-size:12.5px;
   font-weight:600;color:var(--blue-dark);line-height:1.4}
 .pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
