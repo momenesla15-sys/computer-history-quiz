@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a5fb4">
+<title>مبدأ لوشاتيليه — الاتزان الكيميائي (شرح متحرك)</title>
+<style>
+:root{
+  --blue:#1a5fb4; --blue-dark:#154a8c; --blue-soft:#eaf1fb;
+  --amber:#c2761a; --amber-soft:#fdf3e3;
+  --green:#1e8e5a; --green-soft:#e6f5ee;
+  --red:#c0342b; --red-soft:#fdecea;
+  --ink:#16202e; --muted:#6b7684; --line:#dfe5ec; --bg:#f4f6f9;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);
+  color:var(--ink);line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:16px 13px 60px}
+.hero{background:linear-gradient(135deg,#1a5fb4,#2f7ad1 60%,#3b86d6);color:#fff;
+  border-radius:18px;padding:22px 20px;box-shadow:0 10px 26px rgba(26,95,180,.24)}
+.hero h1{margin:0 0 6px;font-size:23px;font-weight:700;line-height:1.45}
+.hero .en{font-size:13px;opacity:.85;letter-spacing:.3px}
+.hero p{margin:8px 0 0;font-size:14px;opacity:.94}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:3px 10px;border-radius:999px;font-size:12px}
+.pagenav{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.pagenav a{flex:1 1 30%;min-width:0;text-align:center;text-decoration:none;background:#fff;
+  border:1px solid var(--line);border-radius:11px;padding:8px 4px;font-size:12px;
+  font-weight:600;color:var(--blue-dark);line-height:1.35}
+.pagenav a.active{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 4px 12px rgba(26,95,180,.22)}
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sec .bar{width:5px;height:28px;border-radius:3px;background:var(--blue);flex:0 0 5px}
+.sec h2{margin:0;font-size:18px;font-weight:700;color:var(--blue-dark)}
+.sec .num-badge{font-size:12px;color:var(--muted);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:15px 16px;margin:0 0 13px;box-shadow:0 2px 10px rgba(22,32,46,.04)}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--blue-dark)}
+.card p{margin:0 0 8px;font-size:15px}
+.card p:last-child{margin-bottom:0}
+.q-line{font-weight:700;color:var(--ink);font-size:15px;margin:10px 0 4px}
+.def{background:var(--blue-soft);border-right:4px solid var(--blue);border-radius:12px;
+  padding:12px 14px;font-size:15.5px;font-weight:600;color:#14345c}
+.callout{border-radius:12px;padding:11px 14px;font-size:14px;margin:11px 0 0;line-height:1.8}
+.callout.tip{background:#fff8e6;border:1px solid #f0dfae;color:#6b5320}
+.callout.mem{background:var(--green-soft);border:1px solid #bfe4d0;color:#166b45;font-weight:600}
+.callout.warn{background:var(--red-soft);border:1px solid #f2c4bf;color:#8f2822}
+.eq{direction:ltr;text-align:center;font-family:'Cambria','Georgia',serif;
+  font-size:22px;font-weight:600;color:#12335c;background:#f7fafd;
+  border:1px solid #dbe7f5;border-radius:12px;padding:12px 8px;margin:10px 0;letter-spacing:.5px}
+.eq sub{font-size:.62em}
+.rule-list{list-style:none;margin:6px 0 0;padding:0}
+.rule-list li{position:relative;padding:5px 22px 5px 0;font-size:14.8px}
+.rule-list li::before{content:"";position:absolute;right:4px;top:14px;width:7px;height:7px;
+  border-radius:50%;background:var(--blue);opacity:.65}
+.rule-list li b{color:var(--blue-dark)}
+.rule-list.up li::before{background:var(--green)}
+.rule-list.down li::before{background:var(--red)}
+/* demo */
+.demo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 13px 14px;
+  margin:0 0 13px;box-shadow:0 2px 10px rgba(22,32,46,.04)}
+.demo-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.demo-head .t{font-size:14.5px;font-weight:700;color:var(--blue-dark)}
+.demo-head .h{font-size:11.5px;color:var(--muted)}
+.canvas-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#fbfcfe;
+  border:1px solid #e8eef6}
+.canvas-wrap canvas{display:block;width:100%;height:100%}
+#cConc{height:210px}
+#cEx{height:205px}
+#cTemp{height:255px}
+#cPress{height:190px}
+#cCat{height:150px}
+.side-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+  margin:6px 2px 0;direction:ltr}
+.steps{list-style:none;counter-reset:s;margin:12px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:8px 36px 8px 10px;border-radius:10px;
+  font-size:14px;color:#5b6a80;margin-bottom:5px;background:#f8fafd;transition:all .25s;line-height:1.7}
+.steps li::before{content:counter(s);position:absolute;right:8px;top:9px;width:19px;height:19px;
+  border-radius:50%;background:#dbe5f0;color:#5b6a80;font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.steps li.on{background:#eaf1fb;color:#14345c;font-weight:600}
+.steps li.on::before{background:#1a5fb4;color:#fff}
+.side-labels .l{color:var(--blue-dark);font-weight:700}
+.side-labels .r{color:var(--amber);font-weight:700}
+.counters{display:flex;gap:8px;margin-top:9px;direction:ltr}
+.cnt{flex:1;background:#f7fafd;border:1px solid #e3ebf5;border-radius:10px;padding:6px 10px;
+  font-size:12.5px;color:var(--muted);text-align:center}
+.cnt b{display:block;font-size:17px;color:var(--blue-dark);line-height:1.4}
+.cnt.r b{color:var(--amber)}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.btn{font-family:inherit;border:1px solid var(--line);background:#fbfcfe;color:var(--blue-dark);
+  border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:600;cursor:pointer;
+  transition:all .14s;flex:1 1 44%}
+.btn:hover{background:var(--blue-soft);border-color:#bcd4ef}
+.btn:active{transform:scale(.97)}
+.btn.plus{background:#eef8f2;border-color:#bfe4d0;color:#166b45}
+.btn.minus{background:#fdf1ef;border-color:#f2c4bf;color:#8f2822}
+.btn.plain{background:#f2f4f8;color:#41506b}
+.btn.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(26,95,180,.22)}
+.verdict{margin-top:11px;background:var(--blue-soft);border:1px solid #cfe0f4;border-radius:11px;
+  padding:9px 12px;font-size:14px;color:#14345c;min-height:44px;line-height:1.7}
+.verdict b{color:var(--blue-dark)}
+.verdict.right{border-color:#c8e6d6;background:#f2fbf6;color:#14563a}
+.verdict.left{border-color:#f6d8c9;background:#fdf6f2;color:#7a3a1d}
+.verdict .arrow{font-weight:700}
+/* position bar */
+.posbar{margin-top:10px}
+.posbar .lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:3px;direction:ltr}
+.posbar .track{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#fdf3e3,#eef4fb 50%,#eaf1fb);border:1px solid #e3ebf5}
+.posbar .mark{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;
+  background:#fff;border:3px solid var(--blue);transform:translateX(-50%);transition:left .5s cubic-bezier(.4,0,.2,1);left:50%}
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{border:1px solid #e3ebf5;padding:9px 8px;text-align:center}
+.tbl th{background:#eef4fb;color:var(--blue-dark);font-weight:700;font-size:13.5px}
+.tbl td.h{background:#f7fafd;font-weight:600;color:var(--blue-dark)}
+.tbl td{color:#26313f}
+.tbl .g{color:var(--green);font-weight:700}
+.tbl .r{color:var(--amber);font-weight:700}
+/* quiz */
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:0 0 12px}
+.q.answered{border-color:#bcd4ef}
+.q.correct{border-color:#9fd6b8;background:#fbfefc}
+.q.wrong{border-color:#f0b6b1;background:#fffbfa}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 29px;height:29px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);
+  font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qtext{font-size:15px;font-weight:600;margin:0;flex:1;line-height:1.75}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;
+  padding:9px 10px;cursor:pointer;font-size:14px;background:#fbfcfe;transition:all .12s}
+.opt:hover{border-color:#bcd4ef;background:var(--blue-soft)}
+.opt input{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:2px solid #c3ccd8;
+  border-radius:50%;flex:0 0 17px;margin:0;display:grid;place-content:center;background:#fff;cursor:pointer}
+.opt input:checked{border-color:var(--blue);background:var(--blue)}
+.opt input:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.is-answer{border-color:var(--green);background:var(--green-soft)}
+.opt.is-chosen-wrong{border-color:var(--red);background:var(--red-soft)}
+.quizbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px}
+.quizbar .top{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.quizbar .top b{color:var(--blue-dark)}
+.bar-out{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar-in{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .25s}
+.btn-main{width:100%;margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:12px;
+  padding:13px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  box-shadow:0 6px 16px rgba(26,95,180,.26)}
+.btn-main:disabled{background:#a9b6c6;box-shadow:none;cursor:not-allowed}
+.result{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;
+  display:none;box-shadow:0 6px 20px rgba(22,32,46,.06)}
+.result.show{display:block}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.circle{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:0 0 96px}
+.circle .in{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  font-size:21px;font-weight:700;color:var(--ink)}
+.circle .in small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:-3px}
+.score h3{margin:0 0 4px;font-size:18px}
+.score p{margin:0;color:var(--muted);font-size:13.5px}
+.review{margin-top:16px}
+.review h3{font-size:16px;color:var(--blue-dark);margin:0 0 4px}
+.review .sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.rq{border:1px solid #f0d8d4;background:#fffbfa;border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.rqhead{display:flex;gap:10px;align-items:flex-start}
+.ansrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;margin:6px 0 0 6px}
+.pill.mine{background:var(--red-soft);color:#8f2822}
+.pill.right{background:var(--green-soft);color:#166b45}
+.pill.none{background:#f2f4f8;color:#5b6a80}
+.allgood{background:var(--green-soft);border:1px solid #bfe4d0;color:#166b45;border-radius:12px;
+  padding:14px;text-align:center;font-weight:700;font-size:15px}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:26px;line-height:1.9}
+@media(max-width:520px){
+  .hero h1{font-size:20px}
+  .opts{grid-template-columns:1fr}
+  .pagenav a{font-size:11px;padding:7px 3px;flex:1 1 46%}
+  #cConc{height:190px}
+  .eq{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pagenav">
+    <a href="./index.html">١) التسلسل الزمني</a>
+    <a href="./classification.html">٢) تصنيف الأجهزة</a>
+    <a href="./comprehensive.html">٣) شامل الفصل الأول</a>
+    <a href="./chapter2.html">٤) شامل الفصل الثاني</a>
+    <a href="./chemistry-ch1.html">٥) كيمياء الفصل الأول</a>
+    <a href="./lechatelier.html" class="active">٦) لوشاتيليه</a>
+  </div>
+
+  <div class="hero">
+    <div class="en">Le Chatelier's Principle</div>
+    <h1>مبدأ لوشاتيليه</h1>
+    <p>الجزء ده بيتكلم عن مبدأ لوشاتيليه، وده من أهم أجزاء درس الاتزان الكيميائي. هتفهمه وتتحفظه وتعرف تحل بيه أسئلة الامتحان.</p>
+    <div class="meta">
+      <span class="chip">٤ عوامل مؤثرة</span>
+      <span class="chip">رسومات متحركة</span>
+      <span class="chip">٥ أسئلة اختبر نفسك</span>
+    </div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>أولًا: مبدأ لوشاتيليه</h2></div>
+
+  <div class="card">
+    <h3>مين هو لوشاتيليه؟</h3>
+    <p>عالم فرنسي وضع المبدأ سنة 1884.</p>
+  </div>
+
+  <div class="card">
+    <h3>المبدأ بيقول إيه؟</h3>
+    <div class="def">لو عندك نظام كيميائي في حالة اتزان، وحصل عليه تغيير خارجي، النظام بيحاول يقلل تأثير التغيير ده ويرجع لحالة اتزان جديدة.</div>
+    <p class="q-line">يعني ببساطة:</p>
+    <p>تخيل عندك تفاعل رايح وجاي، والاتنين متوازنين. لو ضغطت على النظام أو زودت مادة من المتفاعلات، النظام هيحاول يعاكس التغيير اللي حصل.</p>
+    <div class="callout mem">النظام بيعاكس التغيير الخارجي الواقع عليه، لحد ما يوصل لاتزان جديد.</div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>المثال المهم من الكتاب</h2></div>
+
+  <div class="card">
+    <h3>التفاعل</h3>
+    <div class="eq">PCl<sub>3</sub> + Cl<sub>2</sub> &nbsp;⇌&nbsp; PCl<sub>5</sub></div>
+    <ul class="rule-list">
+      <li><b>PCl<sub>3</sub></b> : كلوريد الفوسفور الثلاثي.</li>
+      <li><b>Cl<sub>2</sub></b> : غاز الكلور.</li>
+      <li><b>PCl<sub>5</sub></b> : خماسي كلوريد الفوسفور.</li>
+    </ul>
+    <p class="q-line">التفاعل ده في حالة اتزان. ماذا يحدث لو أضفنا كمية من خماسي كلوريد الفوسفور؟</p>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head">
+      <span class="t">شوفها متحركة</span>
+      <span class="h">اضغط الزرار واتبع الخطوات</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="cEx"></canvas></div>
+    <div class="side-labels"><span class="l">المتفاعلات: PCl₃ + Cl₂</span><span class="r">الناتج: PCl₅</span></div>
+    <div class="btns">
+      <button class="btn" id="exRun" type="button">▶ شغّل المثال</button>
+      <button class="btn plain" id="exReset" type="button">↺ من الأول</button>
+    </div>
+    <div class="verdict" id="exVerdict">النظام دلوقتي في حالة اتزان: سرعة التفاعل الأمامي = سرعة التفاعل العكسي.</div>
+    <ol class="steps" id="exSteps">
+      <li data-s="0">إحنا زودنا تركيز الناتج PCl<sub>5</sub>.</li>
+      <li data-s="1">النظام يحاول يتخلص من الزيادة.</li>
+      <li data-s="2">التفاعل العكسي يزداد.</li>
+      <li data-s="3">يتفكك جزء من PCl<sub>5</sub> ويتكون PCl<sub>3</sub> و Cl<sub>2</sub>.</li>
+      <li data-s="4">يصل النظام إلى اتزان جديد.</li>
+    </ol>
+    <div class="callout mem" style="margin-top:12px">إذن: عند زيادة تركيز الناتج، الاتزان يتحرك ناحية المتفاعلات.</div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>ثانيًا: العوامل المؤثرة على الاتزان الكيميائي</h2></div>
+  <div class="card">
+    <p>الكتاب بيذكر مجموعة عوامل، أهمها: التركيز، الضغط، درجة الحرارة، المحفزات والمثبطات. تحت كل عامل هتلاقي القاعدة، ورسومة متحركة تجرب فيها بنفسك.</p>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>١) التركيز (Concentration)</h2></div>
+  <div class="card">
+    <p>يعني كمية المادة الموجودة في التفاعل.</p>
+    <p class="q-line">القاعدة:</p>
+    <ul class="rule-list">
+      <li>زيادة تركيز <b>المتفاعلات</b> ← الاتزان يتحرك ناحية <b>النواتج</b>.</li>
+      <li>تقليل تركيز <b>المتفاعلات</b> ← الاتزان يتحرك ناحية <b>المتفاعلات</b>.</li>
+      <li>زيادة تركيز <b>النواتج</b> ← الاتزان يتحرك ناحية <b>المتفاعلات</b>.</li>
+      <li>تقليل تركيز <b>النواتج</b> ← الاتزان يتحرك ناحية <b>النواتج</b>.</li>
+    </ul>
+    <div class="callout mem">احفظها كده: النظام بيستهلك الحاجة اللي زودتها، وبيعوض الحاجة اللي قللتها.</div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head">
+      <span class="t">جرّب بنفسك: التركيز</span>
+      <span class="h">PCl₃ + Cl₂ ⇌ PCl₅</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="cConc"></canvas></div>
+    <div class="side-labels"><span class="l">المتفاعلات (PCl₃ + Cl₂)</span><span class="r">الناتج (PCl₅)</span></div>
+    <div class="counters">
+      <div class="cnt">متفاعلات <b id="nL">٠</b></div>
+      <div class="cnt r">نواتج <b id="nR">٠</b></div>
+    </div>
+    <div class="btns">
+      <button class="btn plus" data-conc="addL" type="button">+ زوّد المتفاعلات</button>
+      <button class="btn minus" data-conc="subL" type="button">− قلّل المتفاعلات</button>
+      <button class="btn plus" data-conc="addR" type="button">+ زوّد النواتج</button>
+      <button class="btn minus" data-conc="subR" type="button">− قلّل النواتج</button>
+      <button class="btn plain" data-conc="reset" type="button">↺ رجّع الاتزان</button>
+    </div>
+    <div class="verdict" id="concVerdict">السرعتين متساويتين، الاتزان ثابت في مكانه. جرّب أي زرار وشوف الجزيئات بتروح فين.</div>
+    <div class="posbar">
+      <div class="lbl"><span>◀ ناحية المتفاعلات</span><span>موضع الاتزان</span><span>ناحية النواتج ▶</span></div>
+      <div class="track"><div class="mark" id="concMark"></div></div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>٢) الضغط (Pressure)</h2></div>
+  <div class="card">
+    <p>الضغط بيأثر على التفاعلات اللي فيها غازات.</p>
+    <p class="q-line">القاعدة المهمة:</p>
+    <ul class="rule-list">
+      <li>زيادة الضغط ← الاتزان يتحرك ناحية <b>عدد مولات الغاز الأقل</b>.</li>
+      <li>تقليل الضغط ← الاتزان يتحرك ناحية <b>عدد مولات الغاز الأكبر</b>.</li>
+    </ul>
+    <p class="q-line">مثالنا:</p>
+    <div class="eq">PCl<sub>3</sub> + Cl<sub>2</sub> &nbsp;⇌&nbsp; PCl<sub>5</sub></div>
+    <p>الشمال فيه <b>٢ مول غاز</b>، واليمين فيه <b>١ مول غاز</b>.</p>
+    <ul class="rule-list">
+      <li>زيادة الضغط ← ناحية <b>اليمين</b>.</li>
+      <li>تقليل الضغط ← ناحية <b>الشمال</b>.</li>
+    </ul>
+    <div class="callout warn">خد بالك: لو عدد مولات الغاز متساوي في الناحيتين، تغيير الضغط لا يسبب انتقال الاتزان.</div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head">
+      <span class="t">جرّب بنفسك: الضغط</span>
+      <span class="h">٢ مول ⇌ ١ مول</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="cPress"></canvas></div>
+    <div class="counters">
+      <div class="cnt">مولات الغاز شمال <b id="pL">٢</b></div>
+      <div class="cnt r">مولات الغاز يمين <b id="pR">١</b></div>
+    </div>
+    <div class="btns">
+      <button class="btn plus" data-press="up" type="button">▲ زوّد الضغط</button>
+      <button class="btn minus" data-press="down" type="button">▼ قلّل الضغط</button>
+      <button class="btn plain" data-press="reset" type="button">↺ من الأول</button>
+    </div>
+    <div class="verdict" id="pressVerdict">دلوقتي الضغط عادي. لو زوّدت الضغط، النظام هيروح ناحية المولات الأقل (اليمين).</div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>٣) درجة الحرارة (Temperature)</h2></div>
+  <div class="card">
+    <p>هنا لازم تعرف التفاعل <b>طارد</b> ولا <b>ماص</b> للحرارة.</p>
+    <ul class="rule-list">
+      <li>التفاعل <b>الطارد</b>: الحرارة تعتبر <b>ناتجاً</b>.</li>
+      <li>التفاعل <b>الماص</b>: الحرارة تعتبر <b>متفاعلاً</b>.</li>
+    </ul>
+    <table class="tbl">
+      <tr><th>التغيير</th><th>التفاعل الطارد</th><th>التفاعل الماص</th></tr>
+      <tr><td class="h">زيادة الحرارة</td><td class="r">ناحية المتفاعلات</td><td class="g">ناحية النواتج</td></tr>
+      <tr><td class="h">تقليل الحرارة</td><td class="g">ناحية النواتج</td><td class="r">ناحية المتفاعلات</td></tr>
+    </table>
+    <div class="callout mem">احفظها: الحرارة بتتصرف كأنها مادة في التفاعل.</div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head">
+      <span class="t">جرّب بنفسك: الحرارة</span>
+      <span class="h">اختار نوع التفاعل الأول</span>
+    </div>
+    <div class="btns" style="margin:0 0 10px">
+      <button class="btn on" data-temp-type="exo" type="button">تفاعل طارد</button>
+      <button class="btn" data-temp-type="endo" type="button">تفاعل ماص</button>
+    </div>
+    <div class="canvas-wrap"><canvas id="cTemp"></canvas></div>
+    <div class="btns">
+      <button class="btn plus" data-temp="up" type="button">▲ زوّد الحرارة</button>
+      <button class="btn minus" data-temp="down" type="button">▼ قلّل الحرارة</button>
+      <button class="btn plain" data-temp="reset" type="button">↺ من الأول</button>
+    </div>
+    <div class="verdict" id="tempVerdict">تفاعل طارد: الحرارة ناتج. لو زوّدت الحرارة، الاتزان يتحرك ناحية المتفاعلات.</div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>٤) المحفزات والمثبطات (Catalysts &amp; Inhibitors)</h2></div>
+  <div class="card">
+    <ul class="rule-list">
+      <li><b>المحفز</b>: يسرّع التفاعل الأمامي والعكسي، وبالتالي يساعد النظام على الوصول للاتزان أسرع.</li>
+      <li><b>المثبط</b>: يقلل سرعة التفاعل.</li>
+    </ul>
+    <div class="callout warn">ملحوظة علمية مهمة: المحفز لا يغيّر موضع الاتزان ولا ثابت الاتزان، لكنه يسرّع الوصول إليه.</div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head">
+      <span class="t">سباق: بمحفز وبدون محفز</span>
+      <span class="h">الاتنين هيوصلوا لنفس المكان</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="cCat"></canvas></div>
+    <div style="margin-top:11px">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600">الاقتراب من الاتزان</div>
+      <div class="lbl" style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px">
+        <span>مع محفز</span><span id="catA">٠٪</span>
+      </div>
+      <div class="bar-out"><div class="bar-in" id="catBarA" style="background:var(--green)"></div></div>
+      <div class="lbl" style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:9px 0 4px">
+        <span>بدون محفز</span><span id="catB">٠٪</span>
+      </div>
+      <div class="bar-out"><div class="bar-in" id="catBarB" style="background:#9aa9bd"></div></div>
+      <div style="position:relative;margin-top:6px;font-size:11.5px;color:var(--muted);text-align:center">— الاتنين بيقفوا عند موضع الاتزان نفسه —</div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="catRun" type="button">▶ ابدأ السباق</button>
+      <button class="btn plain" id="catReset" type="button">↺ من الأول</button>
+    </div>
+    <div class="verdict" id="catVerdict">المحفز مش بيغيّر مكان الاتزان، بس بيوصلّك ليه أسرع بكتير.</div>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>ملخص للحفظ قبل الامتحان</h2></div>
+  <div class="card">
+    <p class="q-line">مبدأ لوشاتيليه</p>
+    <p>النظام يعاكس التغيير الخارجي الواقع عليه ليصل إلى اتزان جديد.</p>
+    <p class="q-line">قواعد الاتجاه</p>
+    <table class="tbl">
+      <tr><th>العامل</th><th>عند الزيادة</th></tr>
+      <tr><td class="h">تركيز المتفاعلات</td><td class="g">ناحية النواتج</td></tr>
+      <tr><td class="h">تركيز النواتج</td><td class="r">ناحية المتفاعلات</td></tr>
+      <tr><td class="h">الضغط</td><td>ناحية مولات الغاز الأقل</td></tr>
+      <tr><td class="h">الحرارة</td><td>ناحية التفاعل الماص للحرارة</td></tr>
+      <tr><td class="h">المحفز</td><td>لا يغير اتجاه الاتزان</td></tr>
+    </table>
+  </div>
+
+  <div class="sec"><span class="bar"></span><h2>اختبر نفسك — ٥ أسئلة مهمة</h2></div>
+  <div id="quiz"></div>
+  <div class="quizbar">
+    <div class="top"><span>اختبار سريع</span><span>مجاب <b id="answered">٠</b> من ٥</span></div>
+    <div class="bar-out"><div class="bar-in" id="qbar"></div></div>
+    <button class="btn-main" id="submitBtn" type="button" disabled>سلّم (فاضل ٥)</button>
+  </div>
+  <div class="result" id="result">
+    <div class="score">
+      <div class="circle" id="circle"><div class="in" id="circleIn">٠<small>من ٥</small></div></div>
+      <div style="flex:1;min-width:150px">
+        <h3 id="verdict">—</h3>
+        <p id="verdictSub">—</p>
+      </div>
+    </div>
+    <div class="review" id="review"></div>
+    <button class="btn plain" id="againBtn" type="button" style="margin-top:14px;width:100%;padding:11px">إعادة الاختبار</button>
+  </div>
+
+  <div class="foot">
+    مبدأ لوشاتيليه · الاتزان الكيميائي<br>
+    نصيحة: ركز جداً على اتجاه الاتزان عند زيادة الضغط والتركيز والحرارة؛ دول أسهل نقاط تتحول لأسئلة صح وغلط واختيارات فيها أفخاخ.
+  </div>
+</div>
+
+<script>
+var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+var CL={blue:'#1a5fb4',blueL:'#8fbbee',amber:'#c2761a',amberL:'#f2cf9a',
+        ink:'#16202e',muted:'#6b7684',line:'#dfe5ec',green:'#1e8e5a',red:'#c0342b'};
+function rr(ctx,x,y,w,h,r){ if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);return;}
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function cvInit(cv){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  function resize(){
+    var r=cv.getBoundingClientRect();
+    if(!r.width) return;
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+    cv._w=r.width; cv._h=r.height;
+    var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize(); window.addEventListener('resize',resize);
+  return cv;
+}
+var MODS=[];
+function tick(ts){
+  if(!tick.last) tick.last=ts;
+  var dt=Math.min(64, ts-tick.last); tick.last=ts;
+  for(var i=0;i<MODS.length;i++){
+    var m=MODS[i];
+    if(m.on!==false){ m.update(dt); m.draw(); }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){return t<0?0:t>1?1:(1-Math.cos(t*Math.PI))/2;}
+
+/* ============ 1) مثال PCl5 المتحرك ============ */
+(function(){
+  var cv=document.getElementById('cEx'); if(!cv) return; cvInit(cv);
+  var ctx=cv.getContext('2d');
+  var pairs=[],singles=[],t=-1,done=false,phase=0;
+  var steps=document.getElementById('exSteps'),verdict=document.getElementById('exVerdict');
+  function mkPair(i){
+    return {col:i%2,row:Math.floor(i/2),ph:Math.random()*6.28,alpha:1,from:null};
+  }
+  function mkSingle(i){
+    return {col:i%3,row:Math.floor(i/3),ph:Math.random()*6.28,alpha:1,from:null};
+  }
+  function reset(){
+    pairs=[];singles=[];t=-1;done=false;phase=0;
+    for(var i=0;i<4;i++) pairs.push(mkPair(i));
+    for(var j=0;j<4;j++) singles.push(mkSingle(j));
+    Array.prototype.forEach.call(steps.children,function(li){li.className='';});
+    verdict.className='verdict';
+    verdict.textContent='النظام دلوقتي في حالة اتزان: سرعة التفاعل الأمامي = سرعة التفاعل العكسي.';
+    document.getElementById('exRun').textContent='▶ شغّل المثال';
+  }
+  function run(){
+    if(done||t>=0){ reset(); }
+    t=0; done=false; phase=0;
+    document.getElementById('exRun').textContent='بتشتغل…';
+  }
+  document.getElementById('exRun').onclick=run;
+  document.getElementById('exReset').onclick=reset;
+  reset();
+
+  var T1=900,T2=1500,T3=2700,T4=3400;
+  function setPhase(p){
+    if(p===phase) return; phase=p;
+    var v=verdict;
+    if(p===1){ v.className='verdict left'; v.innerHTML='<b>زودنا تركيز الناتج PCl₅</b> — النظام بقى فيه زيادة من الناتج.'; }
+    if(p===2){ v.className='verdict left'; v.innerHTML='<b>النظام بيحاول يتخلص من الزيادة</b> — فالتفاعل العكسي بيزداد.'; }
+    if(p===3){ v.className='verdict left'; v.innerHTML='<b>جزء من PCl₅ بيتفكك</b> ويتكون PCl₃ و Cl₂، فالمتفاعلات بتزيد.'; }
+    if(p===4){ v.className='verdict left'; v.innerHTML='<b>اتزان جديد</b> — السرعه اتساوت تاني بس على ناحية المتفاعلات.'; }
+    var maxS=[0,2,3,4][p-1];
+    Array.prototype.forEach.call(steps.children,function(li){
+      li.className = (+li.dataset.s <= maxS) ? 'on' : '';
+    });
+  }
+
+  function box(c,w,h,x0,x1,y0,y1,fill,stroke){
+    rr(c,x0*w,y0*h,(x1-x0)*w,(y1-y0)*h,14);
+    c.fillStyle=fill; c.fill(); c.strokeStyle=stroke; c.lineWidth=1; c.stroke();
+  }
+  function drawArrow(c,x,y,len,dir,weight,col){
+    c.strokeStyle=col; c.lineWidth=weight; c.lineCap='round';
+    c.beginPath(); c.moveTo(x-dir*len/2,y); c.lineTo(x+dir*len/2,y); c.stroke();
+    c.beginPath();
+    c.moveTo(x+dir*len/2,y); c.lineTo(x+dir*len/2-dir*9,y-6);
+    c.lineTo(x+dir*len/2-dir*9,y+6); c.closePath();
+    c.fillStyle=col; c.fill();
+  }
+  function gridPos(i,w,h,x0,bw,cols,rows){
+    var cw=bw/cols, ch=(0.70*h)/rows;
+    var col=i%cols, row=Math.floor(i/cols)%rows;
+    return {x:x0+cw*(col+0.5)+((row%2)?cw*0.14:0), y:0.16*h+ch*(row+0.5)};
+  }
+  function pairPos(p,w,h){ return gridPos(p.row*2+p.col,w,h,0.05*w,0.34*w,2,4); }
+  function singlePos(s,w,h){ return gridPos(s.row*3+s.col,w,h,0.61*w,0.34*w,3,3); }
+  function drawPair(c,x,y,alpha,ph,scale){
+    scale=scale||1;
+    c.globalAlpha=alpha;
+    c.strokeStyle='rgba(26,95,180,.55)'; c.lineWidth=2.6*scale; c.lineCap='round';
+    c.beginPath(); c.moveTo(x-4*scale,y); c.lineTo(x+4*scale,y); c.stroke();
+    c.beginPath(); c.arc(x-9*scale,y,6*scale,0,6.284); c.fillStyle=CL.blue; c.fill();
+    c.beginPath(); c.arc(x+9*scale,y,6*scale,0,6.284); c.fillStyle=CL.blueL; c.fill();
+    c.globalAlpha=1;
+  }
+  function drawSingle(c,x,y,alpha,ph,scale){
+    scale=scale||1;
+    c.globalAlpha=alpha;
+    c.beginPath(); c.arc(x,y,9*scale,0,6.284); c.fillStyle=CL.amber; c.fill();
+    c.beginPath(); c.arc(x-2.5*scale,y-2.5*scale,2.6*scale,0,6.284); c.fillStyle='rgba(255,255,255,.45)'; c.fill();
+    c.globalAlpha=1;
+  }
+
+  var mod={
+    update:function(dt){
+      if(t<0) return;
+      t+=dt;
+      if(t<T1) setPhase(1);
+      else if(t<T2) setPhase(2);
+      else if(t<T3){ setPhase(3);
+        if(!singles[4]&&!singles[5]&&!singles[6]){ /* noop */ }
+      }
+      else if(t<T4) setPhase(3);
+      else { setPhase(4); }
+      // stage 1: add 3 singles (once)
+      if(t>=0 && t<T2){
+        var add=Math.min(3, Math.floor(t/260));
+        while(singles.length<4+add){ var s=mkSingle(singles.length); s.alpha=0; singles.push(s); }
+      }
+      // fade in new
+      singles.forEach(function(s,i){ if(i>=4 && s.alpha<1) s.alpha=Math.min(1,s.alpha+dt/260); });
+      // stage 3: convert 3 singles to pairs
+      if(t>=T2){
+        var conv=Math.min(3, Math.floor((t-T2)/380));
+        var convCount=0;
+        for(var i=singles.length-1;i>=0;i--){
+          if(i>=4 && convCount<conv){
+            convCount++;
+            var s=singles[i];
+            if(!s.from){ s.from=singlePos(s,cv._w,cv._h); }
+            var k=Math.min(1,(t-T2-(convCount-1)*380)/700);
+            s.mx=lerp(s.from.x,0.22*cv._w,ease(k));
+            s.my=lerp(s.from.y,0.5*cv._h,ease(k));
+            s.k=k;
+            if(k>=1){ singles.splice(i,1); pairs.push(mkPair(pairs.length)); }
+          }
+        }
+      }
+      if(t>=T4 && !done){ done=true; t=-1; document.getElementById('exRun').textContent='▶ شغّل تاني'; }
+    },
+    draw:function(){
+      var w=cv._w,h=cv._h; if(!w) return;
+      ctx.clearRect(0,0,w,h);
+      box(ctx,w,h,0.05,0.39,0.14,0.86,'#f4f8fd','#d9e6f6');
+      box(ctx,w,h,0.61,0.95,0.14,0.86,'#fdf7ee','#f0dfc6');
+      // arrows
+      var shifting=(t>=T1&&t<T4);
+      var wBase=5, wF=shifting?4.5:wBase, wR=shifting?12:wBase;
+      var alen=Math.min(58,Math.max(38,w*0.13));
+      drawArrow(ctx,0.5*w,0.40*h,alen,1,wF,CL.blue);
+      drawArrow(ctx,0.5*w,0.60*h,alen,-1,wR,CL.amber);
+      // molecules
+      pairs.forEach(function(p,i){
+        var pos=pairPos(p,w,h);
+        drawPair(ctx,pos.x+Math.sin(Date.now()/700+p.ph)*2,pos.y+Math.cos(Date.now()/620+p.ph)*2,1,p.ph,1);
+      });
+      singles.forEach(function(s,i){
+        if(s.from&&s.k!==undefined&&s.k<1){ drawSingle(ctx,s.mx,s.my,s.alpha,0,1); return; }
+        var pos=singlePos(s,w,h);
+        drawSingle(ctx,pos.x+Math.sin(Date.now()/660+s.ph)*2,pos.y+Math.cos(Date.now()/700+s.ph)*2,s.alpha,0,1);
+      });
+      // counts
+      ctx.font='700 12px Cairo, Tahoma, Arial, sans-serif';
+      ctx.textAlign='center'; ctx.fillStyle=CL.blue;
+      ctx.fillText('عدد: '+ar(pairs.length),0.22*w,0.095*h);
+      ctx.fillStyle=CL.amber;
+      ctx.fillText('عدد: '+ar(singles.length),0.78*w,0.095*h);
+      ctx.fillStyle=CL.muted; ctx.font='11px Cairo, Tahoma, Arial, sans-serif';
+      ctx.fillText('أمامي',0.5*w,0.30*h);
+      ctx.fillText('عكسي',0.5*w,0.72*h);
+    }
+  };
+  mod.cv='cEx'; mod.on=true; MODS.push(mod);
+})();
+
+/* ============ 2) التركيز: محاكاة الجزيئات ============ */
+(function(){
+  var cv=document.getElementById('cConc'); if(!cv) return; cvInit(cv);
+  var ctx=cv.getContext('2d');
+  var P=[], verdict=document.getElementById('concVerdict');
+  var nL=document.getElementById('nL'), nR=document.getElementById('nR');
+  var mark=document.getElementById('concMark');
+  var K=0.45;
+  function regionW(w){return {l0:0.04*w,l1:0.44*w,r0:0.56*w,r1:0.96*w};}
+  function slot(i,n,w,h,side){
+    var R=regionW(w), x0=side==='L'?R.l0:R.r0, x1=side==='L'?R.l1:R.r1;
+    var cols=3, rows=3, cw=(x1-x0)/cols, ch=(0.76*h)/rows;
+    var c=i%cols, r=Math.floor(i/cols)%rows;
+    return {x:x0+cw*(c+0.5), y:0.12*h+ch*(r+0.5)};
+  }
+  function counts(){
+    var l=0,r=0; P.forEach(function(p){ p.side==='L'?l++:r++; });
+    return {l:l,r:r};
+  }
+  function refresh(){
+    var c=counts();
+    nL.textContent=ar(c.l); nR.textContent=ar(c.r);
+    var tot=c.l+c.r; var pos=tot?c.r/tot:0.5;
+    mark.style.left=Math.max(6,Math.min(94,pos*100))+'%';
+  }
+  function freeSlot(side,exclude){
+    var used={};
+    P.forEach(function(p){ if(p!==exclude && p.side===side) used[p.slot]=1; });
+    for(var i=0;i<9;i++) if(!used[i]) return i;
+    return 0;
+  }
+  function add(side){
+    var c=counts();
+    if(c[side==='L'?'l':'r']>=9) return;
+    var idx=freeSlot(side,null);
+    var s=slot(idx,9,cv._w,cv._h,side);
+    P.push({side:side,slot:idx,x:s.x,y:s.y,hx:s.x,hy:s.y,ph:Math.random()*6.28,a:0,mv:null});
+  }
+  function sub(side){
+    for(var i=P.length-1;i>=0;i--){ if(P[i].side===side&&!P[i].mv){ P[i].dying=true; return; } }
+  }
+  function startMove(p){
+    var to=p.side==='L'?'R':'L';
+    var idx=freeSlot(to,p);
+    var s=slot(idx,9,cv._w,cv._h,to);
+    p.mv={t:0,dur:620,fx:p.x,fy:p.y,tx:s.x,ty:s.y,to:to,slot:idx};
+  }
+  function reset(){
+    P=[]; for(var i=0;i<4;i++) add('L'); for(var j=0;j<4;j++) add('R');
+    P.forEach(function(p){p.a=1;});
+    refresh();
+    verdict.className='verdict';
+    verdict.textContent='السرعتين متساويتين، الاتزان ثابت في مكانه. جرّب أي زرار وشوف الجزيئات بتروح فين.';
+  }
+  document.querySelectorAll('[data-conc]').forEach(function(b){
+    b.onclick=function(){
+      var a=b.dataset.conc;
+      if(a==='reset'){ reset(); return; }
+      if(a==='addL'){ add('L'); add('L');
+        say('right','زودت تركيز المتفاعلات','النظام بيستهلك الزيادة، فالاتزان يتحرك ناحية النواتج.'); }
+      if(a==='subL'){ sub('L'); sub('L');
+        say('left','قللت تركيز المتفاعلات','النظام بيعوّض النقص، فالاتزان يتحرك ناحية المتفاعلات.'); }
+      if(a==='addR'){ add('R'); add('R');
+        say('left','زودت تركيز النواتج','النظام بيتخلص من الزيادة، فالاتزان يتحرك ناحية المتفاعلات.'); }
+      if(a==='subR'){ sub('R'); sub('R');
+        say('right','قللت تركيز النواتج','النظام بيعوّض النقص، فالاتزان يتحرك ناحية النواتج.'); }
+    };
+  });
+  var clearT=null;
+  function say(dir,head,tail){
+    verdict.className='verdict '+dir;
+    verdict.innerHTML='<b>'+head+'</b> ← '+tail;
+    if(clearT) clearTimeout(clearT);
+    clearT=setTimeout(function(){
+      verdict.className='verdict';
+      verdict.textContent='النظام رجع لاتزان جديد: السرعتين اتساوت تاني، بس على موضع مختلف.';
+    },4200);
+  }
+  reset();
+
+  var mod={
+    update:function(dt){
+      var c=counts();
+      // reaction events
+      var pF=1-Math.exp(-K*c.l*dt/1000), pR=1-Math.exp(-K*c.r*dt/1000);
+      if(Math.random()<pF){
+        var cands=P.filter(function(p){return p.side==='L'&&!p.mv&&!p.dying;});
+        if(cands.length) startMove(cands[Math.floor(Math.random()*cands.length)]);
+      }
+      if(Math.random()<pR){
+        var cands2=P.filter(function(p){return p.side==='R'&&!p.mv&&!p.dying;});
+        if(cands2.length) startMove(cands2[Math.floor(Math.random()*cands2.length)]);
+      }
+      for(var i=P.length-1;i>=0;i--){
+        var p=P[i];
+        if(p.a<1) p.a=Math.min(1,p.a+dt/300);
+        if(p.dying){ p.a-=dt/300; if(p.a<=0) P.splice(i,1); continue; }
+        if(p.mv){
+          p.mv.t+=dt;
+          var k=Math.min(1,p.mv.t/p.mv.dur);
+          var e=ease(k);
+          p.x=lerp(p.mv.fx,p.mv.tx,e);
+          p.y=lerp(p.mv.fy,p.mv.ty,e)-Math.sin(k*Math.PI)*18;
+          if(k>=1){ p.side=p.mv.to; p.slot=p.mv.slot; p.hx=p.mv.tx; p.hy=p.mv.ty; p.mv=null; }
+        } else {
+          p.x=p.hx+Math.sin(Date.now()/780+p.ph)*2.2;
+          p.y=p.hy+Math.cos(Date.now()/700+p.ph)*2.2;
+        }
+      }
+      refresh();
+    },
+    draw:function(){
+      var w=cv._w,h=cv._h; if(!w) return;
+      ctx.clearRect(0,0,w,h);
+      var R=regionW(w);
+      rr(ctx,R.l0,0.08*h,R.l1-R.l0,0.84*h,14); ctx.fillStyle='#f4f8fd'; ctx.fill();
+      ctx.strokeStyle='#d9e6f6'; ctx.lineWidth=1; ctx.stroke();
+      rr(ctx,R.r0,0.08*h,R.r1-R.r0,0.84*h,14); ctx.fillStyle='#fdf7ee'; ctx.fill();
+      ctx.strokeStyle='#f0dfc6'; ctx.stroke();
+      // equilibrium arrows
+      var c=counts(), maxn=Math.max(c.l,c.r,1);
+      var wF=2.5+(c.l/maxn)*3.5, wR=2.5+(c.r/maxn)*3.5;
+      var cx=0.5*w;
+      ctx.strokeStyle='#8ea6c4'; ctx.lineWidth=wF; ctx.lineCap='round';
+      var clen=Math.min(60,Math.max(30,w*0.075));
+      ctx.beginPath(); ctx.moveTo(cx-clen,0.36*h); ctx.lineTo(cx+10,0.36*h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx+10,0.36*h); ctx.lineTo(cx+2,0.36*h-5); ctx.lineTo(cx+2,0.36*h+5); ctx.closePath();
+      ctx.fillStyle='#8ea6c4'; ctx.fill();
+      ctx.strokeStyle='#c9a97a'; ctx.lineWidth=wR;
+      ctx.beginPath(); ctx.moveTo(cx+clen,0.64*h); ctx.lineTo(cx-10,0.64*h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx-10,0.64*h); ctx.lineTo(cx-2,0.64*h-5); ctx.lineTo(cx-2,0.64*h+5); ctx.closePath();
+      ctx.fillStyle='#c9a97a'; ctx.fill();
+      // particles
+      P.forEach(function(p){
+        var col=p.side==='L'?CL.blue:CL.amber;
+        var lite=p.side==='L'?CL.blueL:CL.amberL;
+        ctx.globalAlpha=p.a;
+        ctx.beginPath(); ctx.arc(p.x,p.y,9,0,6.284); ctx.fillStyle=col; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x-2.6,p.y-2.6,2.8,0,6.284); ctx.fillStyle='rgba(255,255,255,.42)'; ctx.fill();
+        ctx.globalAlpha=1;
+      });
+    }
+  };
+  mod.cv='cConc'; mod.on=true; MODS.push(mod);
+})();
+
+/* ============ 3) الضغط: المكبس ============ */
+(function(){
+  var cv=document.getElementById('cPress'); if(!cv) return; cvInit(cv);
+  var ctx=cv.getContext('2d');
+  var p=0, pTarget=0, q=0, qTarget=0, done=false;
+  var v=document.getElementById('pressVerdict');
+  var pL=document.getElementById('pL'), pR=document.getElementById('pR');
+  function upd(){
+    pL.textContent=ar(Math.round(2*(1-p)));
+    pR.textContent=ar(1+Math.round(p));
+  }
+  document.querySelectorAll('[data-press]').forEach(function(b){
+    b.onclick=function(){
+      var a=b.dataset.press;
+      if(a==='reset'){ pTarget=0; qTarget=0; v.className='verdict';
+        v.textContent='دلوقتي الضغط عادي. لو زوّدت الضغط، النظام هيروح ناحية المولات الأقل (اليمين).'; return; }
+      if(a==='up'){ pTarget=1; qTarget=1; v.className='verdict right';
+        v.innerHTML='<b>زيادة الضغط</b> ← الاتزان يتحرك ناحية <b>عدد مولات الغاز الأقل</b>: مولين (PCl₃ + Cl₂) بيتحولوا لمول واحد (PCl₅).'; }
+      if(a==='down'){ pTarget=0; qTarget=-0.5; v.className='verdict left';
+        v.innerHTML='<b>تقليل الضغط</b> ← الاتزان يتحرك ناحية <b>عدد مولات الغاز الأكبر</b>: PCl₅ بيتفكك لمولين.'; }
+    };
+  });
+  upd();
+  var mod={
+    update:function(dt){
+      var k=Math.min(1,dt/420);
+      p=lerp(p,pTarget,k); q=lerp(q,qTarget,k);
+      if(Math.abs(p-pTarget)<0.01) p=pTarget;
+      upd();
+    },
+    draw:function(){
+      var w=cv._w,h=cv._h; if(!w) return;
+      ctx.clearRect(0,0,w,h);
+      var pad=10, x0=0.06*w, x1=0.94*w;
+      var squeeze=(0.10*w)*Math.max(0,q);
+      var L=x0+squeeze, Rt=x1-squeeze*0.35;
+      var top=0.14*h, bot=0.86*h;
+      // cylinder
+      rr(ctx,L,top,Rt-L,bot-top,12); ctx.fillStyle='#fbfcfe'; ctx.fill();
+      ctx.strokeStyle='#dbe5f0'; ctx.lineWidth=1.5; ctx.stroke();
+      // divider
+      var mid=(L+Rt)/2;
+      ctx.strokeStyle='#e2e9f2'; ctx.setLineDash([5,5]); ctx.beginPath();
+      ctx.moveTo(mid,top+6); ctx.lineTo(mid,bot-6); ctx.stroke(); ctx.setLineDash([]);
+      // piston on right
+      var pistX=Rt, pistW=8;
+      ctx.fillStyle='#9aa9bd'; rr(ctx,pistX,top+4,pistW,bot-top-8,3); ctx.fill();
+      ctx.fillStyle='#c7d2e0'; ctx.fillRect(pistX+pistW,top+(bot-top)/2-4,10,8);
+      // molecules
+      var my=(top+bot)/2;
+      var ax=lerp(L+0.20*(mid-L), mid+0.18*(Rt-mid), p);
+      var ay=lerp(my-16, my, p);
+      var bx=lerp(L+0.20*(mid-L), mid+0.18*(Rt-mid), p);
+      var by=lerp(my+16, my, p);
+      var jig=3*(1+Math.max(0,q)*1.2);
+      var t=Date.now()/220;
+      // PCl3 blue, Cl2 green
+      ctx.globalAlpha=1-p;
+      ctx.beginPath(); ctx.arc(ax+Math.sin(t)*jig, ay+Math.cos(t*1.2)*jig, 11,0,6.284); ctx.fillStyle=CL.blue; ctx.fill();
+      ctx.beginPath(); ctx.arc(bx+Math.cos(t*1.1)*jig, by+Math.sin(t*1.3)*jig, 10,0,6.284); ctx.fillStyle=CL.green; ctx.fill();
+      ctx.globalAlpha=1;
+      // PCl5 amber: واحدة موجودة دايمًا، والتانية بتظهر مع زيادة الضغط
+      var sx1=mid+0.42*(Rt-mid), sy1=my-13;
+      var sx2=mid+0.68*(Rt-mid), sy2=my+13;
+      ctx.globalAlpha=1;
+      ctx.beginPath(); ctx.arc(sx1+Math.sin(t*1.4)*jig, sy1+Math.cos(t)*jig, 12,0,6.284); ctx.fillStyle=CL.amber; ctx.fill();
+      if(p>0.02){
+        ctx.globalAlpha=p;
+        ctx.beginPath(); ctx.arc(sx2+Math.cos(t*1.2)*jig, sy2+Math.sin(t)*jig, 12,0,6.284); ctx.fillStyle=CL.amber; ctx.fill();
+        ctx.globalAlpha=1;
+      }
+      // labels
+      ctx.font='700 11.5px Cairo, Tahoma, Arial, sans-serif'; ctx.textAlign='center';
+      ctx.fillStyle=CL.muted;
+      ctx.fillText('PCl₃ + Cl₂', L+0.5*(mid-L), top-6);
+      ctx.fillText('PCl₅', mid+0.5*(Rt-mid), top-6);
+      ctx.textAlign='left'; ctx.fillStyle='#5b6a80';
+      ctx.font='11px Cairo, Tahoma, Arial, sans-serif';
+      ctx.fillText(q>0.4?'الضغط: عالي ▲':(q<-0.2?'الضغط: منخفض ▼':'الضغط: عادي'), L, Math.min(cv._h-4,bot+16));
+      ctx.textAlign='right';
+    }
+  };
+  mod.cv='cPress'; mod.on=true; MODS.push(mod);
+})();
+
+/* ============ 4) الحرارة: مخطط الطاقة ============ */
+(function(){
+  var cv=document.getElementById('cTemp'); if(!cv) return; cvInit(cv);
+  var ctx=cv.getContext('2d');
+  var type='exo', lvl=0, lvlT=0, shift=0, shiftT=0, yP=1, yPT=1;
+  var v=document.getElementById('tempVerdict');
+  function apply(typeT){
+    if(typeT){ type=typeT; yPT = (type==='exo')?1:0; lvlT=0; shiftT=0; }
+  }
+  document.querySelectorAll('[data-temp-type]').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('[data-temp-type]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      type=b.dataset.tempType; yPT=(type==='exo')?1:0; lvlT=0; shiftT=0;
+      v.className='verdict';
+      v.textContent = type==='exo'
+        ? 'تفاعل طارد: الحرارة ناتج. لو زوّدت الحرارة، الاتزان يتحرك ناحية المتفاعلات.'
+        : 'تفاعل ماص: الحرارة متفاعل. لو زوّدت الحرارة، الاتزان يتحرك ناحية النواتج.';
+    };
+  });
+  document.querySelectorAll('[data-temp]').forEach(function(b){
+    b.onclick=function(){
+      var a=b.dataset.temp;
+      if(a==='reset'){ lvlT=0; shiftT=0; v.className='verdict';
+        v.textContent = type==='exo'
+          ? 'تفاعل طارد: الحرارة ناتج. لو زوّدت الحرارة، الاتزان يتحرك ناحية المتفاعلات.'
+          : 'تفاعل ماص: الحرارة متفاعل. لو زوّدت الحرارة، الاتزان يتحرك ناحية النواتج.';
+        return; }
+      if(a==='up'){
+        lvlT=1;
+        var toProd = (type==='endo');
+        shiftT = toProd?1:-1;
+        v.className='verdict '+(toProd?'right':'left');
+        v.innerHTML = type==='exo'
+          ? '<b>زيادة الحرارة في تفاعل طارد</b> ← الحرارة ناتج، فالنظام بياخدها ويحرّك الاتزان ناحية <b>المتفاعلات</b> (عكسي).'
+          : '<b>زيادة الحرارة في تفاعل ماص</b> ← الحرارة متفاعل، فالنظام بيستهلكها ويحرك الاتزان ناحية <b>النواتج</b> (أمامي).';
+      }
+      if(a==='down'){
+        lvlT=-1;
+        var toProd2 = (type==='exo');
+        shiftT = toProd2?1:-1;
+        v.className='verdict '+(toProd2?'right':'left');
+        v.innerHTML = type==='exo'
+          ? '<b>تقليل الحرارة في تفاعل طارد</b> ← النظام بيعوّض الحرارة الناقصة، فالاتزان يتحرك ناحية <b>النواتج</b> (أمامي).'
+          : '<b>تقليل الحرارة في تفاعل ماص</b> ← الحرارة كانت متفاعل، فالاتزان يتحرك ناحية <b>المتفاعلات</b> (عكسي).';
+      }
+    };
+  });
+  var mod={
+    update:function(dt){
+      var k=Math.min(1,dt/450);
+      lvl=lerp(lvl,lvlT,k); shift=lerp(shift,shiftT,k); yP=lerp(yP,yPT,k);
+      if(Math.abs(yP-yPT)<0.005) yP=yPT;
+    },
+    draw:function(){
+      var w=cv._w,h=cv._h; if(!w) return;
+      ctx.clearRect(0,0,w,h);
+      var ax=0.12*w, ay0=0.16*h, ay1=0.80*h;
+      // axes
+      ctx.strokeStyle='#cfd8e4'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.moveTo(ax,ay0); ctx.lineTo(ax,ay1); ctx.lineTo(0.96*w,ay1); ctx.stroke();
+      // levels
+      var yR=0.60*h;
+      var yProd=lerp(0.34*h,0.74*h,yP); // exo: products lower(bigger y). yP=1 -> exo
+      var peak=Math.min(yR,yProd)-0.14*h;
+      var x0=0.17*w, x1=0.42*w, xm=0.60*w, x2=0.76*w, x3=0.94*w;
+      // curve
+      ctx.beginPath();
+      ctx.moveTo(x0,yR); ctx.lineTo(x1,yR);
+      ctx.bezierCurveTo(x1+0.06*w, yR, xm-0.06*w, peak, xm, peak);
+      ctx.bezierCurveTo(xm+0.06*w, peak, x2-0.06*w, yProd, x2, yProd);
+      ctx.lineTo(x3,yProd);
+      ctx.strokeStyle='#1a5fb4'; ctx.lineWidth=2.6; ctx.lineJoin='round'; ctx.stroke();
+      // reactant/product dots
+      ctx.fillStyle=CL.blue;
+      ctx.beginPath(); ctx.arc(x0,yR,4,0,6.284); ctx.fill();
+      ctx.fillStyle=CL.amber;
+      ctx.beginPath(); ctx.arc(x3,yProd,4,0,6.284); ctx.fill();
+      // dH arrow
+      var hx=0.52*w;
+      ctx.strokeStyle='#8a97a8'; ctx.lineWidth=1.4; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(x0-0.02*w,yR); ctx.lineTo(hx,yR); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x3+0.01*w,yProd); ctx.lineTo(hx,yProd); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(hx,yR); ctx.lineTo(hx,yProd); ctx.stroke();
+      var d=Math.sign(yProd-yR)||1;
+      ctx.beginPath(); ctx.moveTo(hx,yProd); ctx.lineTo(hx-4,yProd-d*7); ctx.lineTo(hx+4,yProd-d*7); ctx.closePath();
+      ctx.fillStyle='#8a97a8'; ctx.fill();
+      // labels
+      ctx.font='700 12px Cairo, Tahoma, Arial, sans-serif'; ctx.textAlign='center';
+      ctx.fillStyle=CL.blue; ctx.fillText('المتفاعلات', x0+0.06*w, yR+19);
+      ctx.fillStyle=CL.amber; ctx.fillText('النواتج', x3-0.05*w, yProd+19);
+      ctx.fillStyle=CL.muted; ctx.font='11.5px Cairo, Tahoma, Arial, sans-serif';
+      ctx.fillText('طاقة التنشيط', xm, peak-8);
+      ctx.save(); ctx.translate(ax-4,(ay0+ay1)/2); ctx.rotate(-Math.PI/2);
+      ctx.fillText('الطاقة', 0,0); ctx.restore();
+      ctx.fillText('مسار التفاعل', 0.62*w, ay1+16);
+      // dH label
+      ctx.textAlign='left'; ctx.font='700 11px Cairo, Tahoma, Arial, sans-serif';
+      ctx.fillStyle='#8a97a8';
+      ctx.fillText(type==='exo'?'حرارة منبعثة':'حرارة ممتصة', hx+7, (yR+yProd)/2+4);
+      // thermometer
+      var tx=0.055*w, ty0=0.26*h, ty1=0.74*h;
+      ctx.fillStyle='#eef2f8'; rr(ctx,tx-5,ty0,10,ty1-ty0,5); ctx.fill();
+      var fillH=(ty1-ty0)*Math.min(1,Math.max(0,0.5+lvl*0.5));
+      ctx.fillStyle= lvl>0.05?'#e05a3a':(lvl<-0.05?'#5a9bd8':'#b9c4d2');
+      rr(ctx,tx-3.5,ty1-fillH,7,fillH,3.5); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx,ty1+4,7,0,6.284); ctx.fill();
+      ctx.textAlign='center'; ctx.fillStyle=CL.muted; ctx.font='11px Cairo, Tahoma, Arial, sans-serif';
+      ctx.fillText('حرارة', tx, ty0-8);
+      // shift indicator
+      var sx0=0.20*w, sw=0.60*w, sy=0.945*h;
+      ctx.fillStyle='#eef2f8'; rr(ctx,sx0,sy-4,sw,8,4); ctx.fill();
+      var px=sx0+sw*(0.5+shift*0.42);
+      ctx.beginPath(); ctx.arc(px,sy,7,0,6.284); ctx.fillStyle='#1a5fb4'; ctx.fill();
+      ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+    }
+  };
+  mod.cv='cTemp'; mod.on=true; MODS.push(mod);
+})();
+
+/* ============ 5) المحفز: سباق ============ */
+(function(){
+  var cv=document.getElementById('cCat'); if(!cv) return; cvInit(cv);
+  var ctx=cv.getContext('2d');
+  var running=false, tA=0, tB=0;
+  var barA=document.getElementById('catBarA'), barB=document.getElementById('catBarB');
+  var lblA=document.getElementById('catA'), lblB=document.getElementById('catB');
+  var v=document.getElementById('catVerdict');
+  var DA=2600, DB=8200;
+  function reset(){ running=false; tA=0; tB=0; barA.style.width='0%'; barB.style.width='0%';
+    lblA.textContent='٠٪'; lblB.textContent='٠٪';
+    v.className='verdict'; v.textContent='المحفز مش بيغيّر مكان الاتزان، بس بيوصلّك ليه أسرع بكتير.'; }
+  document.getElementById('catRun').onclick=function(){ reset(); running=true; };
+  document.getElementById('catReset').onclick=reset;
+  function parts(w,h,box,n,seed,speed){
+    var arr=[],i;
+    for(i=0;i<n;i++){
+      arr.push({x:box.x+((i*37+seed*13)%100)/100*box.w, y:box.y+((i*53+seed*29)%100)/100*box.h,
+        vx:(Math.random()-.5)*speed*10, vy:(Math.random()-.5)*speed*10});
+    }
+    return arr;
+  }
+  var boxes=[],pA=[],pB=[];
+  function layout(){
+    var w=cv._w,h=cv._h;
+    var bw=0.40*w;
+    boxes=[{x:0.05*w,y:0.14*h,w:bw,h:0.72*h},{x:0.55*w,y:0.14*h,w:bw,h:0.72*h}];
+    if(!pA.length){ pA=parts(w,h,boxes[0],9,1,0.10); pB=parts(w,h,boxes[1],9,5,0.028); }
+  }
+  layout();
+  window.addEventListener('resize',function(){ boxes=[]; pA=[]; pB=[]; layout(); });
+  var mod={
+    update:function(dt){
+      layout();
+      if(running){ tA=Math.min(DA,tA+dt); tB=Math.min(DB,tB+dt);
+        var a=Math.round(tA/DA*100), b=Math.round(tB/DB*100);
+        barA.style.width=a+'%'; barB.style.width=b+'%';
+        lblA.textContent=ar(a)+'٪'; lblB.textContent=ar(b)+'٪';
+        if(a===100&&b===100){ running=false;
+          v.className='verdict right';
+          v.innerHTML='<b>خلاص، الاتنين وصلوا لنفس موضع الاتزان</b> — بس اللي معاه محفز وصل أسرع بكتير. المحفز مش بيغيّر النواتج النهائية.'; }
+      }
+      [[pA,boxes[0],1],[pB,boxes[1],0.35]].forEach(function(pair){
+        var arr=pair[0], b=pair[1], sp=pair[2]; if(!b) return;
+        arr.forEach(function(q){
+          q.x+=q.vx*dt*sp*0.012; q.y+=q.vy*dt*sp*0.012;
+          if(q.x<b.x+8||q.x>b.x+b.w-8) q.vx*=-1;
+          if(q.y<b.y+8||q.y>b.y+b.h-8) q.vy*=-1;
+          q.x=Math.max(b.x+8,Math.min(b.x+b.w-8,q.x));
+          q.y=Math.max(b.y+8,Math.min(b.y+b.h-8,q.y));
+        });
+      });
+    },
+    draw:function(){
+      var w=cv._w,h=cv._h; if(!w) return;
+      ctx.clearRect(0,0,w,h);
+      boxes.forEach(function(b,i){
+        rr(ctx,b.x,b.y,b.w,b.h,12);
+        ctx.fillStyle=i===0?'#f2fbf6':'#f8fafc'; ctx.fill();
+        ctx.strokeStyle=i===0?'#bfe4d0':'#e2e9f2'; ctx.lineWidth=1.3; ctx.stroke();
+      });
+      pA.forEach(function(q){
+        ctx.beginPath(); ctx.arc(q.x,q.y,7,0,6.284); ctx.fillStyle=CL.green; ctx.globalAlpha=.9; ctx.fill(); ctx.globalAlpha=1;
+      });
+      pB.forEach(function(q){
+        ctx.beginPath(); ctx.arc(q.x,q.y,7,0,6.284); ctx.fillStyle='#9aa9bd'; ctx.globalAlpha=.9; ctx.fill(); ctx.globalAlpha=1;
+      });
+      ctx.font='700 12px Cairo, Tahoma, Arial, sans-serif'; ctx.textAlign='center';
+      ctx.fillStyle='#166b45'; ctx.fillText('مع محفز ⚡', boxes[0].x+boxes[0].w/2, boxes[0].y-6);
+      ctx.fillStyle='#5b6a80'; ctx.fillText('بدون محفز', boxes[1].x+boxes[1].w/2, boxes[1].y-6);
+    }
+  };
+  mod.cv='cCat'; mod.on=true; MODS.push(mod);
+})();
+
+/* ============ 6) الاختبار ============ */
+(function(){
+  var QS=[
+    {q:'عند زيادة تركيز أحد النواتج، يتحرك الاتزان في اتجاه:',
+     o:['النواتج','المتفاعلات','لا يتغير','يتوقف التفاعل'], a:1},
+    {q:'عند زيادة الضغط، يتحرك الاتزان ناحية:',
+     o:['عدد مولات الغاز الأكبر','عدد مولات الغاز الأقل','المواد الصلبة','لا يتغير دائماً'], a:1},
+    {q:'في التفاعل الطارد للحرارة، زيادة درجة الحرارة تؤدي إلى:',
+     o:['الاتجاه الأمامي','الاتجاه العكسي','زيادة النواتج','ثبات الاتزان دون تغيير'], a:1},
+    {q:'وظيفة المحفز في التفاعل المتزن هي:',
+     o:['زيادة النواتج النهائية','تغيير ثابت الاتزان','تسريع الوصول للاتزان','إيقاف التفاعل العكسي'], a:2},
+    {q:'في التفاعل PCl₃ + Cl₂ ⇌ PCl₅، زيادة الضغط تؤدي إلى:',
+     o:['اليسار','اليمين','عدم التأثير','توقف التفاعل'], a:1}
+  ];
+  var LET=['أ','ب','ج','د'];
+  var box=document.getElementById('quiz'), answered={}, submitted=false;
+  var aEl=document.getElementById('answered'), bar=document.getElementById('qbar');
+  var btn=document.getElementById('submitBtn'), res=document.getElementById('result');
+  var html='';
+  QS.forEach(function(q,i){
+    var n=i+1;
+    html+='<div class="q" id="q'+n+'"><div class="qhead"><div class="num">'+ar(n)+'</div><p class="qtext">'+q.q+'</p></div><div class="opts">';
+    q.o.forEach(function(o,j){
+      html+='<label class="opt" data-q="'+n+'" data-v="'+j+'"><input type="radio" name="q'+n+'" value="'+j+'"><span class="letter">'+LET[j]+')</span><span>'+o+'</span></label>';
+    });
+    html+='</div></div>';
+  });
+  box.innerHTML=html;
+  box.addEventListener('change',function(e){
+    if(submitted||!e.target.matches('input[type=radio]')) return;
+    var n=+e.target.name.slice(1);
+    answered[n]=+e.target.value;
+    var card=document.getElementById('q'+n);
+    card.classList.add('answered');
+    card.querySelectorAll('.opt').forEach(function(l){ l.classList.toggle('sel', +l.dataset.v===+e.target.value); });
+    var c=Object.keys(answered).length;
+    aEl.textContent=ar(c); bar.style.width=(c/QS.length*100)+'%';
+    btn.disabled=c===0;
+    btn.textContent = c===QS.length ? 'سلّم وشوف الدرجة' : 'سلّم (فاضل '+ar(QS.length-c)+')';
+  });
+  btn.onclick=function(){
+    var miss=QS.length-Object.keys(answered).length;
+    if(miss>0 && !confirm('فيه '+ar(miss)+' سؤال من غير إجابة وهيتحسبوا غلط. تسلّم؟')) return;
+    submitted=true;
+    var score=0, wrong=[];
+    QS.forEach(function(q,i){
+      var n=i+1, ch=answered[n];
+      if(ch===q.a) score++; else wrong.push({n:n,q:q,ch:ch});
+      var card=document.getElementById('q'+n);
+      card.querySelectorAll('.opt').forEach(function(l){
+        var v=+l.dataset.v;
+        if(v===q.a) l.classList.add('is-answer');
+        if(ch!==undefined && v===ch && ch!==q.a) l.classList.add('is-chosen-wrong');
+      });
+      card.classList.add(ch===q.a?'correct':'wrong');
+      card.querySelectorAll('input').forEach(function(x){x.disabled=true;});
+    });
+    var pct=Math.round(score/QS.length*100);
+    var color = pct>=80?'#1e8e5a':pct>=50?'#c2761a':'#c0342b';
+    var circle=document.getElementById('circle');
+    circle.style.background='conic-gradient('+color+' '+(pct*3.6)+'deg, #e6ebf2 0)';
+    document.getElementById('circleIn').innerHTML=ar(score)+'<small>من ٥</small>';
+    document.getElementById('verdict').textContent = score===5?'ممتاز! خمسة من خمسة':(score>=3?'كويس، راجع الغلطات':'محتاج تراجع الجزء ده تاني');
+    document.getElementById('verdictSub').textContent = wrong.length? 'تحت هتلاقي الأسئلة اللي غلطت فيها بس، وكل واحد جنبه الإجابة الصح.' : 'مفيش ولا غلطة.';
+    var rev=document.getElementById('review');
+    if(!wrong.length){ rev.innerHTML='<div class="allgood">كل الأسئلة صح 🎉</div>'; }
+    else{
+      var h='<h3>الأسئلة اللي غلطت فيها ('+ar(wrong.length)+')</h3><p class="sub">الإجابة الصح معلّمة بالأخضر، وإجابتك أنت بالأحمر.</p>';
+      wrong.forEach(function(w){
+        var mine = w.ch!==undefined ? '<span class="pill mine">إجابتك: '+LET[w.ch]+') '+w.q.o[w.ch]+'</span>' : '<span class="pill none">سيبتها فاضية</span>';
+        h+='<div class="rq"><div class="rqhead"><div class="num">'+ar(w.n)+'</div><p class="qtext">'+w.q.q+'</p></div>'
+          +'<div class="ansrow">'+mine+'<span class="pill right">الصح: '+LET[w.q.a]+') '+w.q.o[w.q.a]+'</span></div></div>';
+      });
+      rev.innerHTML=h;
+    }
+    res.classList.add('show');
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  document.getElementById('againBtn').onclick=function(){
+    submitted=false; answered={}; res.classList.remove('show');
+    aEl.textContent='٠'; bar.style.width='0%'; btn.disabled=true; btn.textContent='سلّم (فاضل ٥)';
+    QS.forEach(function(q,i){
+      var card=document.getElementById('q'+(i+1));
+      card.className='q';
+      card.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('sel','is-answer','is-chosen-wrong'); });
+      card.querySelectorAll('input').forEach(function(x){ x.checked=false; x.disabled=false; });
+    });
+    window.scrollTo({top:box.offsetTop-20,behavior:'smooth'});
+  };
+})();
+
+/* pause canvases that are off screen */
+(function(){
+  var cvs=[].slice.call(document.querySelectorAll('canvas'));
+  if(!('IntersectionObserver' in window)) return;
+  var map={};
+  cvs.forEach(function(cv){ map[cv.id]=cv; });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var id=en.target.id;
+      MODS.forEach(function(m){ if(m.cv===id) m.on=en.isIntersecting; });
+    });
+  },{threshold:0.01});
+  cvs.forEach(function(cv){ io.observe(cv); });
+})();
+</script>
+</body>
+</html>
